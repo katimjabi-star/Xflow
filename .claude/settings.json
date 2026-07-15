@@ -1,0 +1,62 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Edit(**)",
+      "Write(**)",
+      "Bash(cargo:*)",
+      "Bash(rustup:*)",
+      "Bash(rustfmt:*)",
+      "Bash(uv:*)",
+      "Bash(python3:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(git status:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git init:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(cmake:*)",
+      "Bash(ninja:*)",
+      "Bash(bash scripts/:*)",
+      "Bash(bash harness/:*)",
+      "Bash(./gradlew:*)",
+      "Bash(xcodebuild:*)",
+      "Bash(swift:*)",
+      "Bash(shasum:*)",
+      "Bash(curl:*)",
+      "Bash(ls:*)",
+      "Bash(mkdir:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(file:*)",
+      "Bash(du:*)",
+      "Bash(chmod +x:*)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(sudo:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/post-edit-format.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
