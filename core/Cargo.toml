@@ -12,8 +12,9 @@ name = "xvoice-cli"
 path = "src/bin/xvoice_cli.rs"
 
 [features]
-default = ["native-inference"]
+default = ["native-inference", "model-manager"]
 native-inference = ["dep:ort"]
+model-manager = ["dep:ureq", "dep:sysinfo", "dep:sha2"]
 desktop-audio = ["dep:cpal"]
 
 [dependencies]
@@ -24,7 +25,7 @@ clap = { version = "4", features = ["derive"] }
 ort = { version = "2.0.0-rc.10", optional = true }
 rtrb = "0.3"
 rubato = "0.16"
-sha2 = "0.10"
-ureq = "2"
-sysinfo = { version = "0.33", default-features = false, features = ["system"] }
+sha2 = { version = "0.10", optional = true }
+ureq = { version = "2", optional = true }
+sysinfo = { version = "0.33", default-features = false, features = ["system"], optional = true }
 cpal = { version = "0.15", optional = true }

@@ -41,3 +41,24 @@ Format per entry: timestamp | task | result | tests | next step.
   clip); ort 2.0.0-rc.10 Rust API verified against Silero VAD ((shape, &[T])
   tensor tuples, no ndarray needed).
 - Next: Phase 1 core engine T1–T5.
+
+### 2026-07-15T02 — Phase 1 core inference + Phase 3 registry (parallel agent)
+- Core modules built and tested: audio pipeline (rtrb SPSC ring, rubato
+  resampler, 240 ms preroll, FileSource), Silero VAD + endpointer (spec
+  thresholds, hangover, min/max utterance), Moonshine ASR port with KV-cache
+  greedy decode (D5/D6), tokenizer (HF BPE decode), model manager (registry
+  models.json, sha256, resumable downloads, tier selection). Real-model smoke
+  tests PASS: tiny INT8 transcribes LibriSpeech clip correctly in 0.35 s,
+  VAD separates speech/silence. 5 lib unit tests + 2 model tests green.
+- Registry (delegated agent): xvoice-registry crate complete — validator with
+  precise error paths, alignment-scoring matcher, Command/Auto modes,
+  export-tools LLM schema CLI. 37 unit tests. Router eval: 100% accuracy
+  (50/50), 0 false intents (20 dictation). Phase 3 gate PASS.
+- Memory investigation (MEM-1 in BLOCKED.md): tiny INT8 peaks ~250–270 MB on
+  desktop CPU EP vs 60 MB gate. Root cause QDQ dequant + If-node weight
+  duplication. 5 mitigations tested, none sufficient; device EPs expected to
+  hold ceiling; desktop scoreboard reports FAIL honestly.
+- Core lib now compiles to wasm32-unknown-unknown with --no-default-features
+  (ort/ureq/sysinfo feature-gated) — web binding path confirmed viable.
+- Commits: 18aec99. Next: postproc module (agent in flight) → engine wiring →
+  full scoreboard.

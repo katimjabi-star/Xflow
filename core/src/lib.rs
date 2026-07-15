@@ -2,6 +2,7 @@
 pub mod asr;
 pub mod audio;
 pub mod events;
+#[cfg(feature = "model-manager")]
 pub mod model_manager;
 pub mod stub;
 pub mod tokenizer;
