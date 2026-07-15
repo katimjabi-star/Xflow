@@ -1,9 +1,23 @@
 use serde::Serialize;
 
+#[derive(Serialize, Debug, Clone, Copy, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum State {
+    Idle,
+    Initializing,
+    Ready,
+    Listening,
+    Processing,
+    Error,
+}
+
 #[derive(Serialize, Debug, Clone)]
 #[serde(tag = "event", rename_all = "snake_case")]
 pub enum EngineEvent {
     Ready,
+    StateChange {
+        state: State,
+    },
     SpeechStart {
         t_audio_ms: u64,
     },

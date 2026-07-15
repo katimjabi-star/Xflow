@@ -1,3 +1,10 @@
+#[cfg(feature = "native-inference")]
+pub mod asr;
+pub mod audio;
 pub mod events;
+pub mod model_manager;
 pub mod stub;
+pub mod tokenizer;
+#[cfg(feature = "native-inference")]
+pub mod vad;
 pub mod wav;

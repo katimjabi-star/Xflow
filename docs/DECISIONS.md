@@ -40,6 +40,31 @@ end-to-end runnable before the engine exists.
 - Measured on M5 Pro CPU (quantized tiny): 10 s clip → encode 0.02 s, 48-token
   greedy decode 0.15 s. Transcription near-perfect vs LibriSpeech reference.
 
+## D6. First-step KV cache workaround (2026-07-15)
+The `ort` Rust crate rejects tensors with a zero-length dimension, so the
+empty first-step decoder caches ([1,8,0,36]) cannot be constructed. Probed in
+python: zero-filled dummy caches of seq len 1 with `use_cache_branch=false`
+produce bit-identical logits and identical present shapes (the no-cache If
+branch ignores past values entirely). Rust decoder therefore initializes
+caches at seq len 1 with zeros.
+
+## D7. Ring buffer overflow policy (2026-07-15)
+Spec says drop-oldest on overflow. True lock-free drop-oldest SPSC requires
+seqlock-style torn-read handling (UB in safe Rust) or producer-side popping
+(not SPSC). Using rtrb (proven lock-free SPSC, MIT): on overflow the incoming
+frame is dropped and `frames_dropped` incremented. Consumer lag beyond the 3 s
+capacity means real-time transcription is already lost either way; the metric
+surfaces it identically.
+
+## D8. Incremental encoding (2026-07-15)
+Spec asks for "incremental encode reusing cached encoder state". The official
+Moonshine ONNX exports take the whole waveform per call and expose no encoder
+state; true incremental encoding is not possible with published models.
+Partials therefore re-encode the full utterance buffer each 320 ms tick —
+measured 0.02 s per 10 s audio on M5 Pro, worst case 30 s utterance well under
+the tick budget. Finalization is a full-context greedy decode; beam 4 is not
+supported by the merged KV-cache export (logged in BLOCKED.md).
+
 ## D4. Eval data (2026-07-15)
 LibriSpeech test-clean (CC BY 4.0, eval only, never shipped): 25 clips 3–12 s
 across ≥8 speakers, decoded FLAC→WAV (already 16 kHz mono), plus 10
