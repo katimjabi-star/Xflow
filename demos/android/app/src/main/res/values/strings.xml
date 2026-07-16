@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">XVoice Demo</string>
+    <string name="app_name">XVoice</string>
+    <string name="eyebrow">ON-DEVICE VOICE CONSOLE</string>
     <string name="mic_fab_description">Toggle voice input</string>
-    <string name="transcript_placeholder">Tap the microphone and start speaking</string>
-    <string name="explainer_title">Voice input stays on your device</string>
-    <string name="explainer_body">XVoice needs the microphone to turn your speech into text. All processing happens on this device — audio never leaves your phone, nothing is uploaded, and no account is required.</string>
-    <string name="explainer_continue">Continue</string>
+    <string name="empty_title">Speak. It stays here.</string>
+    <string name="empty_subtitle">Tap the orb and talk — speech becomes text\nright on this phone. Nothing is uploaded.</string>
+    <string name="stat_state">STATE</string>
+    <string name="stat_tier">TIER</string>
+    <string name="stat_egress">EGRESS</string>
+    <string name="stat_egress_value">zero</string>
+    <string name="stat_tier_value">tiny</string>
+    <string name="state_loading">loading</string>
+    <string name="state_ready">ready</string>
+    <string name="state_listening">listening</string>
+    <string name="state_processing">finalizing</string>
+    <string name="state_error">error</string>
+    <string name="state_stub">stub</string>
+    <string name="action_copy">COPY</string>
+    <string name="action_share">SHARE</string>
+    <string name="action_clear">CLEAR</string>
+    <string name="copied_toast">Copied to clipboard</string>
+    <string name="explainer_title">Your voice stays here</string>
+    <string name="explainer_body">XVoice listens through the microphone and turns speech into text with models that run entirely on this phone.</string>
+    <string name="explainer_privacy">zero audio egress — nothing is uploaded, ever</string>
+    <string name="explainer_continue">Allow microphone</string>
     <string name="error_permission_denied">Microphone access is off</string>
     <string name="error_model_missing">The speech model is not downloaded yet</string>
     <string name="error_model_corrupt">The speech model is damaged and needs a fresh download</string>
@@ -16,6 +34,5 @@
     <string name="action_open_settings">Open settings</string>
     <string name="action_download_model">Download model</string>
     <string name="action_try_again">Try again</string>
-    <string name="engine_ready_native">On-device engine ready. Tap the mic and speak.</string>
     <string name="engine_ready_stub">Native engine unavailable on this build. Running the stub.</string>
 </resources>

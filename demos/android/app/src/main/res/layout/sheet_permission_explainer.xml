@@ -2,32 +2,56 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/demo_surface"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:gravity="center_horizontal"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp"
+    android:paddingTop="36dp"
+    android:paddingBottom="40dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/instrument_serif_italic"
+        android:gravity="center"
         android:text="@string/explainer_title"
-        android:textColor="@color/demo_text"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textColor="@color/ink"
+        android:textSize="30sp"
+        android:letterSpacing="-0.01" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:lineSpacingMultiplier="1.25"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
         android:text="@string/explainer_body"
-        android:textColor="@color/demo_text"
-        android:textSize="15sp" />
+        android:textColor="@color/ink_dim"
+        android:textSize="15sp"
+        android:lineSpacingMultiplier="1.4" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22dp"
+        android:fontFamily="@font/plex_mono"
+        android:text="@string/explainer_privacy"
+        android:textColor="@color/signal"
+        android:textSize="11sp"
+        android:letterSpacing="0.06" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/explainer_continue"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="@string/explainer_continue" />
-
+        android:layout_marginTop="28dp"
+        android:paddingStart="36dp"
+        android:paddingEnd="36dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        android:text="@string/explainer_continue"
+        android:textColor="@color/on_amber"
+        android:textSize="15sp"
+        android:backgroundTint="@color/amber"
+        app:cornerRadius="28dp"
+        xmlns:app="http://schemas.android.com/apk/res-auto" />
 </LinearLayout>

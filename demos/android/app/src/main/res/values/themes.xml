@@ -1,6 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.XVoiceDemo" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowBackground">@color/demo_background</item>
+        <item name="colorPrimary">@color/aurora_cyan</item>
+        <item name="colorOnPrimary">@color/on_amber</item>
+        <item name="colorSecondary">@color/aurora_violet</item>
+        <item name="colorSurface">@color/panel</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_mark</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.XVoiceDemo.Sheet</item>
+    </style>
+
+    <style name="Theme.XVoiceDemo.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.XVoiceDemo.SheetShape</item>
+    </style>
+
+    <style name="Widget.XVoiceDemo.SheetShape" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/panel</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.XVoiceDemo.Sheet</item>
+    </style>
+
+    <style name="ShapeAppearance.XVoiceDemo.Sheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">28dp</item>
+        <item name="cornerSizeTopRight">28dp</item>
+    </style>
+
+    <style name="Widget.XVoiceDemo.ConsoleAction" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/plex_mono_medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">@color/ink_dim</item>
+        <item name="android:background">@drawable/action_chip_bg</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">9dp</item>
     </style>
 </resources>
