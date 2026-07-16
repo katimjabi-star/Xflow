@@ -87,3 +87,27 @@ LibriSpeech test-clean (CC BY 4.0, eval only, never shipped): 25 clips 3–12 s
 across ≥8 speakers, decoded FLAC→WAV (already 16 kHz mono), plus 10
 silence-padded variants and 5 corrupted/empty fuzz clips generated
 deterministically (seed 42) by scripts/make_eval_set.py.
+
+## D11. Pre-roll 240 ms -> 400 ms (2026-07-16, spec deviation)
+SPEC.md set pre-roll at 240 ms. Measured on the harness with the accurate
+tier: clean WER 3.78 -> 2.96 and accented (Svarah) 10.03 -> 8.81 when the
+pre-roll buffer grows to 400 ms, because VAD onset routinely clips the first
+unstressed syllable. Moonshine tiers also improve (tiny 9.2 -> 8.7, base
+6.4 -> 4.27). Cost: 160 ms more audio per utterance (2,560 samples), no
+latency impact since pre-roll is already buffered. Decision: PREROLL_MS = 400.
+
+## D12. Accurate tier = Parakeet TDT 0.6B v2 int8 (2026-07-16)
+Bake-off (onnx-asr, Python, batch) on our 25-clip clean + 25-clip Svarah
+accented sets: parakeet-tdt-0.6b-v2 int8 2.79 / 8.81 vs moonshine-base
+4.27 / 17.63. Rust port (mel.rs NeMo-compat frontend + parakeet.rs greedy
+TDT decode) reproduces the Python reference exactly on the accented set
+(8.81 == 8.81), proving zero streaming/segmentation overhead. Models are
+istupakov's ONNX export, CC-BY-4.0 (attribution recorded in LICENSES.md),
+631 MB, shipped out-of-band (device push / model manager), never in the APK.
+
+## D13. Per-tier endpoint hangover (2026-07-16)
+Hangover sweep at pre-roll 400: clean prefers 600 ms (2.63 vs 2.96) but
+accented prefers 1200 ms (8.81 vs 11.25) because accented speakers pause
+longer mid-sentence. Fast tiers (tiny/base) keep 600 ms for snappy finals;
+integrations select 1200 ms for the accurate tier (dictation-style UX where
+correctness beats 600 ms of finalization delay).

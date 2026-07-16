@@ -2506,6 +2506,7 @@ dependencies = [
  "ort",
  "rtrb",
  "rubato",
+ "rustfft",
  "serde",
  "serde_json",
  "sha2",

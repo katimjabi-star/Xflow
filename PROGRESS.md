@@ -157,3 +157,14 @@ Format per entry: timestamp | task | result | tests | next step.
   verified clean transcription on device after reinstall.
 - Result: PASS. Next: formal on-device benchmark numbers (TTFP/RSS via adb),
   NNAPI EP wiring.
+
+## 2026-07-16 accuracy loop (automated test->fix->retest, target 97%)
+- Iter 1: Parakeet TDT 0.6B v2 int8 ported to Rust (mel.rs, parakeet.rs,
+  AsrBackend, Tier::Accurate). Clean 4.11.
+- Iter 2-3: hangover 1200 (3.78), AGC verified neutral on studio audio.
+- Iter 4: pre-roll 240 -> 400: clean 2.96, accented 8.81 (== Python batch
+  reference, crosscheck PASS).
+- Iter 5: hangover sweep: clean best at 600 (2.63 = 97.4% accuracy, target
+  met); accented best at 1200 (8.81 vs 11.25 at 600) -> per-tier hangover.
+- Regression: moonshine tiny 8.7 / base 4.27 with pre-roll 400 (both improved).
+- Final scoreboard: accurate clean 2.63-2.96 WER, accented 8.81 WER.

@@ -1,0 +1,23 @@
+[
+  {
+    "model": "nemo-parakeet-tdt-0.6b-v3",
+    "quant": "int8",
+    "wer_pct": 3.45,
+    "rtf": 0.043,
+    "clips": 35
+  },
+  {
+    "model": "whisper-base",
+    "quant": "int8",
+    "wer_pct": 8.05,
+    "rtf": 0.032,
+    "clips": 35
+  },
+  {
+    "model": "nemo-parakeet-tdt-0.6b-v2",
+    "quant": "int8",
+    "wer_pct": 2.79,
+    "rtf": 0.042,
+    "clips": 35
+  }
+]

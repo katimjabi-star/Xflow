@@ -49,3 +49,5 @@ All dependencies MIT, Apache-2.0, or BSD. Verified before adding.
 | soundfile | BSD-3-Clause | 2026-07-15 |
 | numpy | BSD-3-Clause | 2026-07-15 |
 | requests | Apache-2.0 | 2026-07-15 |
+| Parakeet TDT 0.6B v2 int8 ONNX (istupakov export) | accurate-tier ASR model | CC BY 4.0 | 2026-07-16 hf.co/istupakov/parakeet-tdt-0.6b-v2-onnx |
+| Svarah (accented eval subset) | eval data (never shipped) | CC BY 4.0 | 2026-07-16 hf.co/datasets/amrithanandini/svarah |

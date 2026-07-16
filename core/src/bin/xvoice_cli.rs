@@ -28,6 +28,8 @@ struct Args {
     hangover_ms: u64,
     #[arg(long)]
     no_postproc: bool,
+    #[arg(long)]
+    no_agc: bool,
 }
 
 fn emitter() -> impl FnMut(EngineEvent) + Send {
@@ -80,6 +82,7 @@ fn main() {
         quantized: !args.float,
         hangover_ms: args.hangover_ms,
         post,
+        auto_gain: !args.no_agc,
         ..EngineConfig::default()
     };
 

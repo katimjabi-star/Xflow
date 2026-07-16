@@ -1,0 +1,28 @@
+[
+  {
+    "model": "nemo-parakeet-tdt-0.6b-v2",
+    "quant": "int8",
+    "wer_pct": 8.81,
+    "rtf": 0.043,
+    "clips": 25
+  },
+  {
+    "model": "nemo-parakeet-tdt-0.6b-v3",
+    "quant": "int8",
+    "wer_pct": 13.68,
+    "rtf": 0.044,
+    "clips": 25
+  },
+  {
+    "model": "moonshine-base",
+    "quant": "int8",
+    "error": "Model 'moonshine-base' not supported!"
+  },
+  {
+    "model": "whisper-base",
+    "quant": "int8",
+    "wer_pct": 13.98,
+    "rtf": 0.034,
+    "clips": 25
+  }
+]

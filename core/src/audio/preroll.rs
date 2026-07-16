@@ -1,6 +1,6 @@
 use std::collections::VecDeque;
 
-pub const PREROLL_MS: usize = 240;
+pub const PREROLL_MS: usize = 400;
 
 pub struct PrerollBuffer {
     samples: VecDeque<f32>,

@@ -1,4 +1,4 @@
-use crate::asr::{Moonshine, StreamingAsr};
+use crate::asr::{AsrBackend, Moonshine, StreamingAsr};
 use crate::audio::AudioFrame;
 use crate::audio::agc::AutoGain;
 use crate::audio::preroll::PrerollBuffer;
@@ -29,6 +29,7 @@ pub struct EngineConfig {
 pub enum Tier {
     Tiny,
     Base,
+    Accurate,
 }
 
 impl Tier {
@@ -36,6 +37,7 @@ impl Tier {
         match self {
             Tier::Tiny => "tiny",
             Tier::Base => "base",
+            Tier::Accurate => "accurate",
         }
     }
 
@@ -43,6 +45,7 @@ impl Tier {
         match value {
             "tiny" => Ok(Tier::Tiny),
             "base" => Ok(Tier::Base),
+            "accurate" => Ok(Tier::Accurate),
             other => Err(format!("unknown tier '{other}'")),
         }
     }
@@ -84,7 +87,7 @@ pub struct Engine {
     state: State,
     config: EngineConfig,
     vad: SileroVad,
-    asr: Moonshine,
+    asr: AsrBackend,
     post: PostPipeline,
     events: mpsc::Sender<EngineEvent>,
     dispatch_worker: Option<JoinHandle<()>>,
@@ -105,7 +108,11 @@ impl Engine {
 
         let vad_path = config.model_dir.join("vad").join("silero_vad.onnx");
         let tier_dir = config.model_dir.join(config.tier.dir_name());
-        for required in [&vad_path, &tier_dir.join("tokenizer.json")] {
+        let marker = match config.tier {
+            Tier::Accurate => tier_dir.join("encoder-model.int8.onnx"),
+            _ => tier_dir.join("tokenizer.json"),
+        };
+        for required in [&vad_path, &marker] {
             if !required.exists() {
                 return Err((
                     ErrorCode::ModelMissing,
@@ -114,8 +121,16 @@ impl Engine {
             }
         }
         let vad = SileroVad::load(&vad_path).map_err(|m| (ErrorCode::ModelCorrupt, m))?;
-        let asr = Moonshine::load(&tier_dir, config.quantized, config.threads)
-            .map_err(|m| (ErrorCode::ModelCorrupt, m))?;
+        let asr = match config.tier {
+            Tier::Accurate => AsrBackend::Parakeet(
+                crate::parakeet::Parakeet::load(&tier_dir, config.threads)
+                    .map_err(|m| (ErrorCode::ModelCorrupt, m))?,
+            ),
+            _ => AsrBackend::Moonshine(
+                Moonshine::load(&tier_dir, config.quantized, config.threads)
+                    .map_err(|m| (ErrorCode::ModelCorrupt, m))?,
+            ),
+        };
         let post = PostPipeline::new(config.post.clone());
 
         sender.send(EngineEvent::Ready).ok();

@@ -197,6 +197,27 @@ fn argmax_logprob(logits: &[f32]) -> (i64, f32) {
     (best as i64, best_val - log_sum_exp)
 }
 
+pub enum AsrBackend {
+    Moonshine(Moonshine),
+    Parakeet(crate::parakeet::Parakeet),
+}
+
+impl AsrBackend {
+    pub fn transcribe(&mut self, samples: &[f32]) -> Result<Hypothesis, String> {
+        match self {
+            AsrBackend::Moonshine(model) => model.transcribe(samples),
+            AsrBackend::Parakeet(model) => model.transcribe(samples),
+        }
+    }
+
+    pub fn decode(&self, ids: &[i64]) -> String {
+        match self {
+            AsrBackend::Moonshine(model) => model.tokenizer_decode(ids),
+            AsrBackend::Parakeet(model) => model.decode_tokens(ids),
+        }
+    }
+}
+
 pub struct StreamingAsr {
     utterance: Vec<f32>,
     previous_hypothesis: Vec<i64>,
@@ -226,7 +247,7 @@ impl StreamingAsr {
         (self.utterance.len() as u64 * 1000) / 16000
     }
 
-    pub fn partial(&mut self, model: &mut Moonshine) -> Result<(String, String), String> {
+    pub fn partial(&mut self, model: &mut AsrBackend) -> Result<(String, String), String> {
         let hyp = model.transcribe(&self.utterance)?;
         let shared = self
             .previous_hypothesis
@@ -235,17 +256,17 @@ impl StreamingAsr {
             .take_while(|(a, b)| a == b)
             .count();
         self.stable_count = shared.min(hyp.token_ids.len());
-        let stable = model.tokenizer_decode(&hyp.token_ids[..self.stable_count]);
+        let stable = model.decode(&hyp.token_ids[..self.stable_count]);
         let volatile = if hyp.text.starts_with(&stable) {
             hyp.text[stable.len()..].to_string()
         } else {
-            model.tokenizer_decode(&hyp.token_ids[self.stable_count..])
+            model.decode(&hyp.token_ids[self.stable_count..])
         };
         self.previous_hypothesis = hyp.token_ids;
         Ok((stable, volatile))
     }
 
-    pub fn finalize(&mut self, model: &mut Moonshine) -> Result<Hypothesis, String> {
+    pub fn finalize(&mut self, model: &mut AsrBackend) -> Result<Hypothesis, String> {
         let hyp = model.transcribe(&self.utterance)?;
         self.utterance = Vec::new();
         self.previous_hypothesis.clear();
