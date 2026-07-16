@@ -4,8 +4,6 @@ use ort::session::builder::GraphOptimizationLevel;
 use ort::value::TensorRef;
 use std::path::Path;
 
-const KV_HEADS: usize = 8;
-const KV_DIM: usize = 36;
 const TOKENS_PER_SECOND_CAP: usize = 8;
 
 pub struct Moonshine {
@@ -13,6 +11,8 @@ pub struct Moonshine {
     decoder: Session,
     tokenizer: Tokenizer,
     layers: usize,
+    kv_heads: usize,
+    kv_dim: usize,
 }
 
 pub struct Hypothesis {
@@ -30,16 +30,33 @@ impl Moonshine {
             threads,
         )?;
         let tokenizer = Tokenizer::from_file(&tier_dir.join("tokenizer.json"))?;
-        let layers = decoder
-            .inputs()
-            .iter()
-            .filter(|i| i.name().ends_with(".decoder.key"))
-            .count();
+        let mut layers = 0usize;
+        let mut kv_heads = 8usize;
+        let mut kv_dim = 36usize;
+        for input in decoder.inputs() {
+            if input.name().ends_with(".decoder.key") {
+                layers += 1;
+                if let ort::value::ValueType::Tensor { shape, .. } = input.dtype() {
+                    if let Some(&heads) = shape.get(1)
+                        && heads > 0
+                    {
+                        kv_heads = heads as usize;
+                    }
+                    if let Some(&dim) = shape.get(3)
+                        && dim > 0
+                    {
+                        kv_dim = dim as usize;
+                    }
+                }
+            }
+        }
         Ok(Self {
             encoder,
             decoder,
             tokenizer,
             layers,
+            kv_heads,
+            kv_dim,
         })
     }
 
@@ -85,8 +102,8 @@ impl Moonshine {
                 for kind in ["key", "value"] {
                     cache.push((
                         format!("past_key_values.{layer}.{scope}.{kind}"),
-                        vec![1, KV_HEADS, 1, KV_DIM],
-                        vec![0.0; KV_HEADS * KV_DIM],
+                        vec![1, self.kv_heads, 1, self.kv_dim],
+                        vec![0.0; self.kv_heads * self.kv_dim],
                     ));
                 }
             }

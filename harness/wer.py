@@ -3,7 +3,7 @@ import sys
 
 import jiwer
 
-from common import DATA, REFS, run_engine, first
+from common import DATA, REFS, run_engine
 
 NORMALIZE = jiwer.Compose(
     [
@@ -19,9 +19,9 @@ NORMALIZE = jiwer.Compose(
 def evaluate(tier, stub):
     refs, hyps = [], []
     for rel, ref in sorted(REFS.items()):
-        events, code, _ = run_engine(DATA / rel, tier=tier, stub=stub)
-        final = first(events, "final")
-        hyps.append(final["text"] if final else "")
+        events, code, _ = run_engine(DATA / rel, tier=tier, stub=stub, raw=not stub)
+        finals = [e["text"] for e in events if e["event"] == "final"]
+        hyps.append(" ".join(finals))
         refs.append(ref)
     wer = jiwer.wer(
         refs, hyps, reference_transform=NORMALIZE, hypothesis_transform=NORMALIZE

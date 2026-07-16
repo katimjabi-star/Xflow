@@ -46,8 +46,10 @@ impl AudioSource for FileSource {
                     if target > elapsed {
                         std::thread::sleep(target - elapsed);
                     }
+                    producer.push(AudioFrame::from_slice(chunk));
+                } else {
+                    producer.push_blocking(AudioFrame::from_slice(chunk));
                 }
-                producer.push(AudioFrame::from_slice(chunk));
             }
         }));
         Ok(())

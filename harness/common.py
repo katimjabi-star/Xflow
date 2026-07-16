@@ -9,12 +9,14 @@ DATA = ROOT / "harness" / "data"
 REFS = json.loads((DATA / "references.json").read_text())
 
 
-def run_engine(wav, tier="tiny", realtime=False, stub=False, timeout=180):
+def run_engine(wav, tier="tiny", realtime=False, stub=False, raw=False, timeout=180):
     cmd = [str(CLI), "--input", str(wav), "--tier", tier, "--model-dir", str(ROOT / "models")]
     if realtime:
         cmd.append("--realtime")
     if stub:
         cmd.append("--stub")
+    if raw:
+        cmd.append("--no-postproc")
     t0 = time.monotonic()
     proc = subprocess.Popen(
         cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True

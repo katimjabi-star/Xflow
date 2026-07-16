@@ -190,10 +190,9 @@ impl Engine {
             match session.endpointer.feed(prob) {
                 Some(EndpointEvent::Onset { at_ms }) => {
                     session.speech_start_ms = at_ms.min(clock_ms);
-                    session.last_partial_ms = clock_ms;
+                    session.last_partial_ms = clock_ms.saturating_sub(PARTIAL_INTERVAL_MS);
                     let preroll_audio = session.preroll.drain();
                     session.stream.begin(preroll_audio);
-                    session.stream.append(&frame.samples[..]);
                     self.events
                         .send(EngineEvent::SpeechStart {
                             t_audio_ms: session.speech_start_ms,

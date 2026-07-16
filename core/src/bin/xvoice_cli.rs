@@ -26,6 +26,8 @@ struct Args {
     float: bool,
     #[arg(long, default_value_t = 600)]
     hangover_ms: u64,
+    #[arg(long)]
+    no_postproc: bool,
 }
 
 fn emitter() -> impl FnMut(EngineEvent) + Send {
@@ -60,11 +62,24 @@ fn main() {
             std::process::exit(2);
         }
     };
+    let post = if args.no_postproc {
+        xvoice_core::postproc::PostConfig {
+            fillers: false,
+            spoken_punctuation: false,
+            inverse_text_normalization: false,
+            capitalization: false,
+            custom_vocabulary_enabled: false,
+            custom_vocabulary: Vec::new(),
+        }
+    } else {
+        xvoice_core::postproc::PostConfig::default()
+    };
     let config = EngineConfig {
         model_dir: args.model_dir,
         tier,
         quantized: !args.float,
         hangover_ms: args.hangover_ms,
+        post,
         ..EngineConfig::default()
     };
 

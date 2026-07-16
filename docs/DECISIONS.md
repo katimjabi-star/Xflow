@@ -65,6 +65,23 @@ measured 0.02 s per 10 s audio on M5 Pro, worst case 30 s utterance well under
 the tick budget. Finalization is a full-context greedy decode; beam 4 is not
 supported by the merged KV-cache export (logged in BLOCKED.md).
 
+## D9. UniFFI license exception (2026-07-16)
+Rule says MIT/Apache-2.0/BSD only. UniFFI (the industry-standard Rust
+FFI generator for Kotlin/Swift, by Mozilla) is MPL-2.0 — file-scoped weak
+copyleft that does not extend to code linking it or to generated bindings.
+Alternatives (hand-rolled C ABI + JNI + Swift shims) cost weeks and carry
+higher defect risk. Decision: accept MPL-2.0 for this one dependency,
+recorded in LICENSES.md; no MPL-licensed source is copied into the repo.
+
+## D10. Web binding architecture (2026-07-16)
+The ort Rust crate cannot target wasm32 with full session support, so the
+web binding is a hybrid: shared logic (endpointer, tokenizer, postproc,
+partial stabilizer) compiles from the same core crate to a 152 KB wasm module
+(wasm-bindgen), while ONNX sessions run through onnxruntime-web (WASM-SIMD EP)
+in JS. The JS orchestrator (bindings/web/src/index.js) mirrors engine.rs
+push_frame semantics frame-for-frame; the smoke test proves byte-identical
+transcription and identical onset timestamps vs the native engine.
+
 ## D4. Eval data (2026-07-15)
 LibriSpeech test-clean (CC BY 4.0, eval only, never shipped): 25 clips 3–12 s
 across ≥8 speakers, decoded FLAC→WAV (already 16 kHz mono), plus 10

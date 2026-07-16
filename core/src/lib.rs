@@ -1,6 +1,7 @@
 #[cfg(feature = "native-inference")]
 pub mod asr;
 pub mod audio;
+pub mod endpoint;
 #[cfg(feature = "native-inference")]
 pub mod engine;
 pub mod events;

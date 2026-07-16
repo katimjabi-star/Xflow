@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "registry"]
+members = ["core", "registry", "bindings/ffi", "bindings/web/wasm"]
 
 [workspace.package]
 edition = "2024"

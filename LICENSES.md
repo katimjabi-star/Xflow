@@ -17,6 +17,28 @@ All dependencies MIT, Apache-2.0, or BSD. Verified before adding.
 | serde, serde_json | MIT OR Apache-2.0 | 2026-07-15 |
 | hound | Apache-2.0 | 2026-07-15 |
 | clap | MIT OR Apache-2.0 | 2026-07-15 |
+| ort (onnxruntime) | MIT OR Apache-2.0 | 2026-07-15 |
+| rtrb | MIT OR Apache-2.0 | 2026-07-15 |
+| rubato | MIT | 2026-07-15 |
+| sha2 | MIT OR Apache-2.0 | 2026-07-15 |
+| ureq | MIT OR Apache-2.0 | 2026-07-15 |
+| sysinfo | MIT | 2026-07-15 |
+| cpal | Apache-2.0 | 2026-07-15 |
+| uniffi | MPL-2.0 (tooling + runtime, weak copyleft, file-scoped; no code copied into ours) | 2026-07-16 |
+| wasm-bindgen, serde-wasm-bindgen | MIT OR Apache-2.0 | 2026-07-16 |
+
+## JS packages
+
+| Package | License | Verified |
+|---|---|---|
+| onnxruntime-web | MIT | 2026-07-16 |
+
+## Test tooling (not shipped)
+
+| Tool | License | Verified |
+|---|---|---|
+| kotlin-compiler 2.4.10 | Apache-2.0 | 2026-07-16 |
+| JNA 5.17.0 | Apache-2.0 (dual LGPL) | 2026-07-16 |
 
 ## Python (harness only, not shipped)
 

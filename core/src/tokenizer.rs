@@ -10,7 +10,11 @@ pub struct Tokenizer {
 impl Tokenizer {
     pub fn from_file(path: &Path) -> Result<Self, String> {
         let raw = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-        let json: Value = serde_json::from_str(&raw).map_err(|e| e.to_string())?;
+        Self::from_json(&raw)
+    }
+
+    pub fn from_json(raw: &str) -> Result<Self, String> {
+        let json: Value = serde_json::from_str(raw).map_err(|e| e.to_string())?;
         let vocab = json["model"]["vocab"]
             .as_object()
             .ok_or("tokenizer.json missing model.vocab")?;

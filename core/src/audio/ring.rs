@@ -37,6 +37,22 @@ impl FrameProducer {
         }
     }
 
+    pub fn push_blocking(&mut self, frame: AudioFrame) {
+        let mut pending = frame;
+        loop {
+            match self.inner.push(pending) {
+                Ok(()) => return,
+                Err(rtrb::PushError::Full(returned)) => {
+                    pending = returned;
+                    if self.inner.is_abandoned() {
+                        return;
+                    }
+                    std::thread::sleep(Duration::from_millis(2));
+                }
+            }
+        }
+    }
+
     pub fn frames_dropped(&self) -> u64 {
         self.dropped.load(Ordering::Relaxed)
     }

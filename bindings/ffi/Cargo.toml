@@ -1,0 +1,24 @@
+[package]
+name = "xvoice-ffi"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "xvoice_ffi"
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[dependencies]
+xvoice-core = { path = "../../core" }
+uniffi = "0.32"
+
+[build-dependencies]
+uniffi = { version = "0.32", features = ["build"] }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi_bindgen.rs"
+required-features = ["bindgen-cli"]
+
+[features]
+bindgen-cli = ["uniffi/cli"]

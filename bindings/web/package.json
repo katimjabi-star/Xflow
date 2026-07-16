@@ -1,0 +1,26 @@
+{
+  "name": "@xvoice/web",
+  "version": "0.1.0",
+  "description": "On-device voice intelligence for the web: streaming speech-to-text and voice commands, zero audio egress",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./worklet": "./src/worklet.js",
+    "./pkg/*": "./pkg/*"
+  },
+  "files": [
+    "src",
+    "pkg"
+  ],
+  "peerDependencies": {
+    "onnxruntime-web": ">=1.19.0"
+  },
+  "devDependencies": {
+    "onnxruntime-web": "^1.21.0"
+  },
+  "scripts": {
+    "smoke": "node smoke/smoke.mjs"
+  }
+}

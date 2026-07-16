@@ -4,7 +4,7 @@ pub mod itn;
 pub mod spoken_punct;
 pub mod vocab;
 
-pub trait PostProcessor {
+pub trait PostProcessor: Send + Sync {
     fn process(&self, text: &str) -> String;
 }
 

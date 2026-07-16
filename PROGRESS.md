@@ -62,3 +62,34 @@ Format per entry: timestamp | task | result | tests | next step.
   (ort/ureq/sysinfo feature-gated) — web binding path confirmed viable.
 - Commits: 18aec99. Next: postproc module (agent in flight) → engine wiring →
   full scoreboard.
+
+## 2026-07-16
+
+### 2026-07-16T00 — Phase 1 COMPLETE (scoreboard 7/9), Phase 2 COMPLETE (3/3 bindings)
+- Postproc finished (agent hit session limit after mod.rs+fillers; completed
+  inline): spoken punctuation, rule-based ITN (numbers/ordinals/times/dates/
+  currency with conservative small-number rules), capitalization, custom
+  vocabulary (Damerau-Levenshtein ≤2, 200-word protected stoplist,
+  multi-word anchored windows). 37 lib unit tests total.
+- Engine bugs found by harness and fixed: (1) KV cache dims hardcoded for
+  tiny broke base tier entirely — now derived from decoder metadata;
+  (2) file source flooded the 3 s ring and dropped most audio in
+  non-realtime mode — added push_blocking backpressure (live mic sources
+  still drop-on-overflow as designed); (3) onset frame double-append;
+  (4) WER harness only read first final + compared ITN digits vs word refs —
+  now joins finals and evaluates with --no-postproc.
+- SCOREBOARD (desktop CPU, M5 Pro): WER tiny 9.2% (gate 12) PASS, base 6.4%
+  (gate 8) PASS; TTFP p50 tiny 445.9 ms / base 451.1 ms (gate 500) PASS;
+  EOS→final p50 434/555 ms (spec 700) PASS; fuzz 0 failures PASS; router
+  100%, 0 false intents PASS. Memory FAIL (tiny 285 MB / base 508 MB vs
+  60/300) — MEM-1 in BLOCKED.md, desktop CPU EP dequantization; device EPs
+  expected to hold. 7/9 gates.
+- Phase 2 bindings all smoke-tested with identical transcription to core:
+  Kotlin/JVM via UniFFI+JNA PASS; Swift via CLT swiftc PASS; web PASS
+  (hybrid: 152 KB wasm module for shared logic + onnxruntime-web sessions,
+  36 streaming partials, same 448 ms onset). uniffi 0.32 Kotlin codegen bug
+  (error field named `message`) fixed upstream by renaming to `detail`.
+- Engine refactored to push-frame session API (start_listening/push_frame/
+  stop_listening) shared by CLI pull-loop and FFI push path.
+- Next: Phase 4 demos (React web demo + Playwright UX gates, Android demo,
+  IME) then Phase 5 hardening + docs.
