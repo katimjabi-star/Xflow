@@ -128,11 +128,6 @@ pub struct WasmStabilizer {
     previous: Vec<i64>,
 }
 
-#[derive(Serialize)]
-struct StablePartial {
-    stable_count: usize,
-}
-
 #[wasm_bindgen]
 impl WasmStabilizer {
     #[wasm_bindgen(constructor)]

@@ -121,3 +121,19 @@ Format per entry: timestamp | task | result | tests | next step.
   cross-compile documented as Phase 5 next step. Gradle 8.14.3 / AGP 8.11.1 /
   Kotlin 2.2.0 / SDK 36.
 - Next: Phase 5 hardening + docs + FINAL_REPORT.
+
+### 2026-07-16T02 — Phase 5 COMPLETE: docs, CI script, final verification, FINAL_REPORT
+- Docs written: ARCHITECTURE.md (mermaid dataflow + threading + inference
+  contract), API.md (full UniFFI/web surface + tuning constants),
+  INTEGRATION.md (Kotlin/Swift/Web/CLI snippets, comment-free), UX.md (state
+  machine mermaid + exact state-feedback map + error recovery table + gates).
+- scripts/ci.sh: models + eval data + run_all + web smoke, optional
+  RUN_UX_GATES / RUN_ANDROID stages.
+- Final verification run (clean build + fmt + clippy -D warnings + all unit
+  tests + full two-tier scoreboard): GATES 7/9 PASS — WER 9.2/6.4%, TTFP p50
+  439.9/422.2 ms, EOS→final p50 439.3/553.9 ms, fuzz 0, router 100%/0;
+  memory 277.6/507.4 MB FAIL per MEM-1 (desktop-only limitation, documented).
+- README scoreboard + FINAL_REPORT.md written with numbers, blocked items,
+  prioritized next steps, clean-clone reproduction commands.
+- ALL PHASES COMPLETE. Tests: 44 core + 37 registry + 3 android + 3 binding
+  smokes + 6 playwright. Result: PASS.
