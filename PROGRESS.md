@@ -93,3 +93,31 @@ Format per entry: timestamp | task | result | tests | next step.
   stop_listening) shared by CLI pull-loop and FFI push path.
 - Next: Phase 4 demos (React web demo + Playwright UX gates, Android demo,
   IME) then Phase 5 hardening + docs.
+
+### 2026-07-16T01 — Phase 4 COMPLETE (web demo + UX gates, Android demo + IME)
+- WasmRouter added to the wasm module (registry crate feature-gated off clap)
+  so the browser runs the identical 100%-accuracy Rust router; wasm 316 KB.
+- React demo per U4 built (Vite): amber "broadcast instrument" design, live
+  waveform canvas, VU-ring mic FAB, stable/volatile opacity transcript,
+  command drawer with intent cards + confidence bars, settings panel (tier /
+  mode / hangover slider / filler toggle / vocab chips), stats footer with
+  live TTFP + EOS→final, pre-permission explainer sheet, model download card,
+  recovery UI for all 7 error codes, space-bar mic toggle + aria labels +
+  prefers-reduced-motion.
+- Playwright U7 gates 6/6 PASS (fake mic fed the LibriSpeech fixture):
+  explainer-once, listening affordance <100 ms of tap, partial <500 ms of
+  onset + CLS <0.02, final lands with "iron hammer" + stats footer, all 7
+  error recovery UIs render, keyboard operability. In-browser measured TTFP
+  ~26-36 ms wall, EOS→final ~202 ms (threaded WASM, crossOriginIsolated).
+- Screenshot review caught a real engine bug: mid-word stable/volatile
+  boundary corrupted words ("L ifting"); fixed in core asr.rs and web binding
+  by slicing volatile from the full decoded text. All tests re-green.
+- Android (delegated agent, verified artifacts): xvoice-android AAR (packages
+  UniFFI binding + Recorder VOICE_RECOGNITION f32 + WaveformView,
+  syncGeneratedBindings gradle task), IME per U5 (waveform strip, mic toggle,
+  stable/volatile SpannableString preview, setComposingText/commitText, RTL
+  verified with Arabic sample — 3/3 JVM tests), demo Activity per U1/U3
+  (explainer sheet, error recovery cards). All assembleDebug green; .so
+  cross-compile documented as Phase 5 next step. Gradle 8.14.3 / AGP 8.11.1 /
+  Kotlin 2.2.0 / SDK 36.
+- Next: Phase 5 hardening + docs + FINAL_REPORT.

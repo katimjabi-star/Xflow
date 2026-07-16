@@ -236,7 +236,11 @@ impl StreamingAsr {
             .count();
         self.stable_count = shared.min(hyp.token_ids.len());
         let stable = model.tokenizer_decode(&hyp.token_ids[..self.stable_count]);
-        let volatile = model.tokenizer_decode(&hyp.token_ids[self.stable_count..]);
+        let volatile = if hyp.text.starts_with(&stable) {
+            hyp.text[stable.len()..].to_string()
+        } else {
+            model.tokenizer_decode(&hyp.token_ids[self.stable_count..])
+        };
         self.previous_hypothesis = hyp.token_ids;
         Ok((stable, volatile))
     }

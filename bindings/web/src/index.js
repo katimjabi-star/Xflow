@@ -174,7 +174,9 @@ export class XVoiceWeb {
       const hyp = await this.asr.transcribe(audio);
       const stableCount = session.stabilizer.stable_prefix_len(hyp.tokenIds);
       const stable = this.tokenizer.decode(hyp.tokenIds.slice(0, stableCount));
-      const volatilePart = this.tokenizer.decode(hyp.tokenIds.slice(stableCount));
+      const volatilePart = hyp.text.startsWith(stable)
+        ? hyp.text.slice(stable.length)
+        : this.tokenizer.decode(hyp.tokenIds.slice(stableCount));
       if (stable || volatilePart) {
         this.emit("partial", { stable, volatile: volatilePart, tAudioMs: clockMs });
       }

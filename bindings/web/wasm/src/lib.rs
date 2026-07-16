@@ -163,3 +163,45 @@ impl Default for WasmStabilizer {
         Self::new()
     }
 }
+
+#[derive(Serialize)]
+struct JsIntentMatch {
+    action: String,
+    slots: std::collections::BTreeMap<String, String>,
+    confidence: f32,
+}
+
+#[wasm_bindgen]
+pub struct WasmRouter {
+    inner: xvoice_registry::Router,
+}
+
+#[wasm_bindgen]
+impl WasmRouter {
+    #[wasm_bindgen(constructor)]
+    pub fn new(manifest_json: &str) -> Result<WasmRouter, JsError> {
+        let manifest = xvoice_registry::Manifest::parse(manifest_json).map_err(|errors| {
+            let joined = errors
+                .iter()
+                .map(|e| format!("{}: {}", e.path, e.message))
+                .collect::<Vec<_>>()
+                .join("; ");
+            JsError::new(&joined)
+        })?;
+        Ok(Self {
+            inner: xvoice_registry::Router::new(&manifest),
+        })
+    }
+
+    pub fn route(&self, text: &str) -> JsValue {
+        match self.inner.route(text) {
+            None => JsValue::NULL,
+            Some(m) => serde_wasm_bindgen::to_value(&JsIntentMatch {
+                action: m.action,
+                slots: m.slots,
+                confidence: m.confidence,
+            })
+            .unwrap_or(JsValue::NULL),
+        }
+    }
+}

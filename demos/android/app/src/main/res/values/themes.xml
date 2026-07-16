@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.XVoiceDemo" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/demo_background</item>
+    </style>
+</resources>

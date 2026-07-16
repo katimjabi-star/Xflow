@@ -7,7 +7,7 @@
   "main": "src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./worklet": "./src/worklet.js",
+    "./src/*": "./src/*",
     "./pkg/*": "./pkg/*"
   },
   "files": [

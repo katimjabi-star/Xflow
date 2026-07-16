@@ -2539,6 +2539,7 @@ dependencies = [
  "serde_json",
  "wasm-bindgen",
  "xvoice-core",
+ "xvoice-registry",
 ]
 
 [[package]]

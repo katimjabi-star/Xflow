@@ -1,0 +1,39 @@
+:root {
+  --bg: #171310;
+  --panel: #201a15;
+  --panel-raised: #2a221b;
+  --line: #3b3128;
+  --line-strong: #55463a;
+  --ink: #f2e9da;
+  --ink-dim: #b3a591;
+  --ink-faint: #7d7263;
+  --amber: #f0a43c;
+  --amber-soft: #c98a34;
+  --amber-glow: rgba(240, 164, 60, 0.16);
+  --signal: #8fbcab;
+  --clip: #e5544d;
+  --clip-soft: rgba(229, 84, 77, 0.14);
+
+  --font-display: "Instrument Serif", georgia, serif;
+  --font-ui: "Instrument Sans", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-xs: 0.72rem;
+  --text-sm: 0.85rem;
+  --text-md: 1rem;
+  --text-lg: 1.35rem;
+  --text-xl: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}

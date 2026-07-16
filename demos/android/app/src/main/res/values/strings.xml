@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XVoice Demo</string>
+    <string name="mic_fab_description">Toggle voice input</string>
+    <string name="transcript_placeholder">Tap the microphone and start speaking</string>
+    <string name="explainer_title">Voice input stays on your device</string>
+    <string name="explainer_body">XVoice needs the microphone to turn your speech into text. All processing happens on this device — audio never leaves your phone, nothing is uploaded, and no account is required.</string>
+    <string name="explainer_continue">Continue</string>
+    <string name="error_permission_denied">Microphone access is off</string>
+    <string name="error_model_missing">The speech model is not downloaded yet</string>
+    <string name="error_model_corrupt">The speech model is damaged and needs a fresh download</string>
+    <string name="error_device_lost">The microphone was disconnected</string>
+    <string name="error_inference">Speech recognition hit a snag</string>
+    <string name="error_manifest">A voice command manifest failed validation</string>
+    <string name="error_out_of_memory">Not enough memory to keep listening</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_download_model">Download model</string>
+    <string name="action_try_again">Try again</string>
+</resources>

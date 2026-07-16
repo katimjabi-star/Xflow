@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_label">XVoice Keyboard</string>
+    <string name="ime_subtype_label">XVoice Voice Input</string>
+    <string name="mic_toggle_description">Toggle voice input</string>
+    <string name="backspace_description">Delete</string>
+    <string name="switch_keyboard_description">Switch keyboard</string>
+    <string name="preview_hint">Tap the microphone to dictate</string>
+    <string name="mic_permission_hint">Microphone access is off. Open the XVoice app to grant it.</string>
+</resources>

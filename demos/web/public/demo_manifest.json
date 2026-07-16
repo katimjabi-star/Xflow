@@ -1,0 +1,98 @@
+{
+  "app_id": "com.example.assistant",
+  "version": "1.0.0",
+  "actions": [
+    {
+      "name": "navigate_to",
+      "description": "Start turn-by-turn navigation to a destination",
+      "slots": [{ "name": "location", "type": "location", "required": true }],
+      "examples": [
+        "navigate to {location}",
+        "take me to {location}",
+        "directions to {location}",
+        "drive to {location}"
+      ],
+      "intent_uri": "app://nav/start"
+    },
+    {
+      "name": "call_contact",
+      "description": "Place a phone call to a contact",
+      "slots": [{ "name": "contact", "type": "contact", "required": true }],
+      "examples": [
+        "call {contact}",
+        "phone {contact}",
+        "make a call to {contact}"
+      ],
+      "intent_uri": "app://call/start"
+    },
+    {
+      "name": "send_message",
+      "description": "Send a text message to a contact",
+      "slots": [
+        { "name": "contact", "type": "contact", "required": true },
+        { "name": "message", "type": "string", "required": true }
+      ],
+      "examples": [
+        "send a message to {contact} saying {message}",
+        "text {contact} {message}",
+        "message {contact} that {message}"
+      ],
+      "intent_uri": "app://sms/send"
+    },
+    {
+      "name": "set_timer",
+      "description": "Start a countdown timer",
+      "slots": [{ "name": "duration", "type": "datetime", "required": true }],
+      "examples": [
+        "set a timer for {duration}",
+        "start a {duration} timer",
+        "timer for {duration}"
+      ],
+      "intent_uri": "app://timer/set"
+    },
+    {
+      "name": "play_music",
+      "description": "Play music matching a query",
+      "slots": [{ "name": "query", "type": "string", "required": true }],
+      "examples": [
+        "play {query}",
+        "put on {query}",
+        "play some {query}"
+      ],
+      "intent_uri": "app://music/play"
+    },
+    {
+      "name": "set_alarm",
+      "description": "Set an alarm for a given time",
+      "slots": [{ "name": "time", "type": "datetime", "required": true }],
+      "examples": [
+        "set an alarm for {time}",
+        "wake me up at {time}",
+        "alarm at {time}"
+      ],
+      "intent_uri": "app://alarm/set"
+    },
+    {
+      "name": "check_weather",
+      "description": "Get the weather forecast for a place",
+      "slots": [{ "name": "location", "type": "location", "required": false }],
+      "examples": [
+        "what is the weather in {location}",
+        "weather forecast for {location}",
+        "how is the weather in {location}"
+      ],
+      "intent_uri": "app://weather/query"
+    },
+    {
+      "name": "create_note",
+      "description": "Create a new note with dictated content",
+      "slots": [{ "name": "text", "type": "string", "required": true }],
+      "examples": [
+        "take a note {text}",
+        "create a note saying {text}",
+        "note down {text}"
+      ],
+      "intent_uri": "app://notes/create"
+    }
+  ]
+}

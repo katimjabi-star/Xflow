@@ -18,6 +18,13 @@ export class WasmPostPipeline {
     set_custom_vocabulary(words: string[]): void;
 }
 
+export class WasmRouter {
+    free(): void;
+    [Symbol.dispose](): void;
+    constructor(manifest_json: string);
+    route(text: string): any;
+}
+
 export class WasmStabilizer {
     free(): void;
     [Symbol.dispose](): void;
@@ -41,6 +48,7 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_wasmendpointer_free: (a: number, b: number) => void;
     readonly __wbg_wasmpostpipeline_free: (a: number, b: number) => void;
+    readonly __wbg_wasmrouter_free: (a: number, b: number) => void;
     readonly __wbg_wasmstabilizer_free: (a: number, b: number) => void;
     readonly __wbg_wasmtokenizer_free: (a: number, b: number) => void;
     readonly wasmendpointer_feed: (a: number, b: number) => any;
@@ -50,6 +58,8 @@ export interface InitOutput {
     readonly wasmpostpipeline_apply: (a: number, b: number, c: number) => [number, number];
     readonly wasmpostpipeline_new: (a: number, b: number, c: number, d: number, e: number, f: number) => number;
     readonly wasmpostpipeline_set_custom_vocabulary: (a: number, b: number, c: number) => void;
+    readonly wasmrouter_new: (a: number, b: number) => [number, number, number];
+    readonly wasmrouter_route: (a: number, b: number, c: number) => any;
     readonly wasmstabilizer_new: () => number;
     readonly wasmstabilizer_reset: (a: number) => void;
     readonly wasmstabilizer_stable_prefix_len: (a: number, b: number, c: number) => number;

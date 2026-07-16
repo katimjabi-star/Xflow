@@ -18,3 +18,7 @@ models/
 *.xcframework
 test-results/
 playwright-report/
+demos/android/.gradle/
+demos/android/local.properties
+**/build/
+!bindings/web/pkg
