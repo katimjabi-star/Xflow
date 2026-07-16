@@ -1,6 +1,6 @@
 use crate::tokenizer::Tokenizer;
-use ort::session::builder::GraphOptimizationLevel;
 use ort::session::Session;
+use ort::session::builder::GraphOptimizationLevel;
 use ort::value::TensorRef;
 use std::path::Path;
 
@@ -13,7 +13,6 @@ pub struct Moonshine {
     decoder: Session,
     tokenizer: Tokenizer,
     layers: usize,
-    decoder_output_names: Vec<String>,
 }
 
 pub struct Hypothesis {
@@ -36,17 +35,11 @@ impl Moonshine {
             .iter()
             .filter(|i| i.name().ends_with(".decoder.key"))
             .count();
-        let decoder_output_names = decoder
-            .outputs()
-            .iter()
-            .map(|o| o.name().to_string())
-            .collect();
         Ok(Self {
             encoder,
             decoder,
             tokenizer,
             layers,
-            decoder_output_names,
         })
     }
 
@@ -183,8 +176,7 @@ fn argmax_logprob(logits: &[f32]) -> (i64, f32) {
             max_val = v;
         }
     }
-    let log_sum_exp =
-        max_val + logits.iter().map(|v| (v - max_val).exp()).sum::<f32>().ln();
+    let log_sum_exp = max_val + logits.iter().map(|v| (v - max_val).exp()).sum::<f32>().ln();
     (best as i64, best_val - log_sum_exp)
 }
 
@@ -217,10 +209,7 @@ impl StreamingAsr {
         (self.utterance.len() as u64 * 1000) / 16000
     }
 
-    pub fn partial(
-        &mut self,
-        model: &mut Moonshine,
-    ) -> Result<(String, String), String> {
+    pub fn partial(&mut self, model: &mut Moonshine) -> Result<(String, String), String> {
         let hyp = model.transcribe(&self.utterance)?;
         let shared = self
             .previous_hypothesis

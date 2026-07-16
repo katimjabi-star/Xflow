@@ -47,6 +47,7 @@ fn emits_lifecycle_in_order() {
             EngineEvent::AudioLevel { .. } => "level",
             EngineEvent::Error { .. } => "error",
             EngineEvent::Metrics { .. } => "metrics",
+            EngineEvent::StateChange { .. } => "state",
         })
         .collect();
     assert_eq!(kinds[0], "ready");

@@ -1,7 +1,8 @@
 use crate::asr::{Moonshine, StreamingAsr};
+use crate::audio::AudioFrame;
 use crate::audio::preroll::PrerollBuffer;
 use crate::audio::ring::FrameConsumer;
-use crate::events::{EngineEvent, ErrorCode, State, FRAME_MS, SAMPLE_RATE};
+use crate::events::{EngineEvent, ErrorCode, FRAME_MS, SAMPLE_RATE, State};
 use crate::postproc::{PostConfig, PostPipeline};
 use crate::vad::{EndpointEvent, Endpointer, SileroVad};
 use std::path::PathBuf;
@@ -36,7 +37,7 @@ impl Tier {
         }
     }
 
-    pub fn from_str(value: &str) -> Result<Self, String> {
+    pub fn parse(value: &str) -> Result<Self, String> {
         match value {
             "tiny" => Ok(Tier::Tiny),
             "base" => Ok(Tier::Base),
@@ -63,6 +64,16 @@ fn num_threads() -> usize {
         .map(|n| n.get())
         .unwrap_or(4)
         .min(4)
+}
+
+pub struct ListeningSession {
+    endpointer: Endpointer,
+    preroll: PrerollBuffer,
+    stream: StreamingAsr,
+    clock_ms: u64,
+    last_level_ms: u64,
+    last_partial_ms: u64,
+    speech_start_ms: u64,
 }
 
 pub struct Engine {
@@ -122,11 +133,13 @@ impl Engine {
     fn set_state(&mut self, next: State) {
         if self.state != next {
             self.state = next;
-            self.events.send(EngineEvent::StateChange { state: next }).ok();
+            self.events
+                .send(EngineEvent::StateChange { state: next })
+                .ok();
         }
     }
 
-    pub fn run_stream(&mut self, mut frames: FrameConsumer) -> Result<(), (ErrorCode, String)> {
+    pub fn start_listening(&mut self) -> Result<ListeningSession, (ErrorCode, String)> {
         if self.state != State::Ready {
             return Err((
                 ErrorCode::InferenceFailure,
@@ -135,14 +148,123 @@ impl Engine {
         }
         self.set_state(State::Listening);
         self.vad.reset();
-        let mut endpointer = Endpointer::new(self.config.hangover_ms);
-        let mut preroll = PrerollBuffer::new(SAMPLE_RATE);
-        let mut stream = StreamingAsr::new();
-        let mut clock_ms = 0u64;
-        let mut last_level_ms = 0u64;
-        let mut last_partial_ms = 0u64;
-        let mut speech_start_ms = 0u64;
+        Ok(ListeningSession {
+            endpointer: Endpointer::new(self.config.hangover_ms),
+            preroll: PrerollBuffer::new(SAMPLE_RATE),
+            stream: StreamingAsr::new(),
+            clock_ms: 0,
+            last_level_ms: 0,
+            last_partial_ms: 0,
+            speech_start_ms: 0,
+        })
+    }
 
+    pub fn push_frame(
+        &mut self,
+        session: &mut ListeningSession,
+        frame: &AudioFrame,
+    ) -> Result<(), (ErrorCode, String)> {
+        session.clock_ms += FRAME_MS;
+        let clock_ms = session.clock_ms;
+        if clock_ms.saturating_sub(session.last_level_ms) >= LEVEL_INTERVAL_MS {
+            session.last_level_ms = clock_ms;
+            self.events
+                .send(EngineEvent::AudioLevel {
+                    rms_db: frame.rms_db(),
+                    t_audio_ms: clock_ms,
+                })
+                .ok();
+        }
+
+        if session.endpointer.in_speech() {
+            session.stream.append(&frame.samples[..]);
+        } else {
+            session.preroll.push(&frame.samples[..]);
+        }
+
+        let probs = self
+            .vad
+            .feed(&frame.samples[..])
+            .map_err(|m| (ErrorCode::InferenceFailure, m))?;
+        for prob in probs {
+            match session.endpointer.feed(prob) {
+                Some(EndpointEvent::Onset { at_ms }) => {
+                    session.speech_start_ms = at_ms.min(clock_ms);
+                    session.last_partial_ms = clock_ms;
+                    let preroll_audio = session.preroll.drain();
+                    session.stream.begin(preroll_audio);
+                    session.stream.append(&frame.samples[..]);
+                    self.events
+                        .send(EngineEvent::SpeechStart {
+                            t_audio_ms: session.speech_start_ms,
+                        })
+                        .ok();
+                }
+                Some(EndpointEvent::Offset { at_ms, reason }) => {
+                    self.events
+                        .send(EngineEvent::SpeechEnd {
+                            reason: reason.as_str().to_string(),
+                            t_audio_ms: at_ms.min(clock_ms),
+                        })
+                        .ok();
+                    self.finalize_utterance(
+                        &mut session.stream,
+                        session.speech_start_ms,
+                        clock_ms,
+                    )?;
+                }
+                None => {}
+            }
+        }
+
+        if session.endpointer.in_speech()
+            && clock_ms.saturating_sub(session.last_partial_ms) >= PARTIAL_INTERVAL_MS
+        {
+            session.last_partial_ms = clock_ms;
+            let (stable, volatile) = session
+                .stream
+                .partial(&mut self.asr)
+                .map_err(|m| (ErrorCode::InferenceFailure, m))?;
+            if !(stable.is_empty() && volatile.is_empty()) {
+                self.events
+                    .send(EngineEvent::Partial {
+                        stable,
+                        volatile,
+                        t_audio_ms: clock_ms,
+                    })
+                    .ok();
+            }
+        }
+        Ok(())
+    }
+
+    pub fn stop_listening(
+        &mut self,
+        mut session: ListeningSession,
+        frames_dropped: u64,
+    ) -> Result<(), (ErrorCode, String)> {
+        if session.endpointer.in_speech() {
+            self.events
+                .send(EngineEvent::SpeechEnd {
+                    reason: "eos".to_string(),
+                    t_audio_ms: session.clock_ms,
+                })
+                .ok();
+            self.finalize_utterance(
+                &mut session.stream,
+                session.speech_start_ms,
+                session.clock_ms,
+            )?;
+        }
+        self.events
+            .send(EngineEvent::Metrics { frames_dropped })
+            .ok();
+        self.set_state(State::Ready);
+        Ok(())
+    }
+
+    pub fn run_stream(&mut self, mut frames: FrameConsumer) -> Result<(), (ErrorCode, String)> {
+        let mut session = self.start_listening()?;
         loop {
             let frame = match frames.pop_blocking(Duration::from_millis(250)) {
                 Some(frame) => frame,
@@ -153,89 +275,10 @@ impl Engine {
                     continue;
                 }
             };
-            clock_ms += FRAME_MS;
-            if clock_ms.saturating_sub(last_level_ms) >= LEVEL_INTERVAL_MS {
-                last_level_ms = clock_ms;
-                self.events
-                    .send(EngineEvent::AudioLevel {
-                        rms_db: frame.rms_db(),
-                        t_audio_ms: clock_ms,
-                    })
-                    .ok();
-            }
-
-            let in_speech_before = endpointer.in_speech();
-            if in_speech_before {
-                stream.append(&frame.samples[..]);
-            } else {
-                preroll.push(&frame.samples[..]);
-            }
-
-            let probs = self
-                .vad
-                .feed(&frame.samples[..])
-                .map_err(|m| (ErrorCode::InferenceFailure, m))?;
-            for prob in probs {
-                match endpointer.feed(prob) {
-                    Some(EndpointEvent::Onset { at_ms }) => {
-                        speech_start_ms = at_ms.min(clock_ms);
-                        last_partial_ms = clock_ms;
-                        stream.begin(preroll.drain());
-                        stream.append(&frame.samples[..]);
-                        self.events
-                            .send(EngineEvent::SpeechStart {
-                                t_audio_ms: speech_start_ms,
-                            })
-                            .ok();
-                    }
-                    Some(EndpointEvent::Offset { at_ms, reason }) => {
-                        self.events
-                            .send(EngineEvent::SpeechEnd {
-                                reason: reason.as_str().to_string(),
-                                t_audio_ms: at_ms.min(clock_ms),
-                            })
-                            .ok();
-                        self.finalize_utterance(&mut stream, speech_start_ms, clock_ms)?;
-                    }
-                    None => {}
-                }
-            }
-
-            if endpointer.in_speech()
-                && clock_ms.saturating_sub(last_partial_ms) >= PARTIAL_INTERVAL_MS
-            {
-                last_partial_ms = clock_ms;
-                let (stable, volatile) = stream
-                    .partial(&mut self.asr)
-                    .map_err(|m| (ErrorCode::InferenceFailure, m))?;
-                if !(stable.is_empty() && volatile.is_empty()) {
-                    self.events
-                        .send(EngineEvent::Partial {
-                            stable,
-                            volatile,
-                            t_audio_ms: clock_ms,
-                        })
-                        .ok();
-                }
-            }
+            self.push_frame(&mut session, &frame)?;
         }
-
-        if endpointer.in_speech() {
-            self.events
-                .send(EngineEvent::SpeechEnd {
-                    reason: "eos".to_string(),
-                    t_audio_ms: clock_ms,
-                })
-                .ok();
-            self.finalize_utterance(&mut stream, speech_start_ms, clock_ms)?;
-        }
-        self.events
-            .send(EngineEvent::Metrics {
-                frames_dropped: frames.frames_dropped(),
-            })
-            .ok();
-        self.set_state(State::Ready);
-        Ok(())
+        let frames_dropped = frames.frames_dropped();
+        self.stop_listening(session, frames_dropped)
     }
 
     fn finalize_utterance(

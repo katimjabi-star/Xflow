@@ -3,7 +3,11 @@ use serde_json::json;
 use std::io::Write;
 use std::path::PathBuf;
 use std::time::Instant;
-use xvoice_core::{events::EngineEvent, stub};
+use xvoice_core::audio::AudioSource;
+use xvoice_core::audio::file_source::FileSource;
+use xvoice_core::engine::{Engine, EngineConfig, Tier};
+use xvoice_core::events::{EngineEvent, ErrorCode};
+use xvoice_core::stub;
 
 #[derive(Parser)]
 #[command(name = "xvoice-cli")]
@@ -12,33 +16,80 @@ struct Args {
     input: PathBuf,
     #[arg(long, default_value = "tiny")]
     tier: String,
-    #[arg(long)]
-    model_dir: Option<PathBuf>,
+    #[arg(long, default_value = "models")]
+    model_dir: PathBuf,
     #[arg(long)]
     realtime: bool,
     #[arg(long)]
     stub: bool,
+    #[arg(long)]
+    float: bool,
+    #[arg(long, default_value_t = 600)]
+    hangover_ms: u64,
+}
+
+fn emitter() -> impl FnMut(EngineEvent) + Send {
+    let start = Instant::now();
+    move |event: EngineEvent| {
+        let mut value = serde_json::to_value(&event).unwrap();
+        value["t_wall_ms"] = json!(start.elapsed().as_millis() as u64);
+        let stdout = std::io::stdout();
+        let mut out = stdout.lock();
+        writeln!(out, "{value}").ok();
+        out.flush().ok();
+    }
 }
 
 fn main() {
     let args = Args::parse();
-    let start = Instant::now();
-    let stdout = std::io::stdout();
-    let mut out = stdout.lock();
-    let mut emit = |event: EngineEvent| {
-        let mut value = serde_json::to_value(&event).unwrap();
-        value["t_wall_ms"] = json!(start.elapsed().as_millis() as u64);
-        writeln!(out, "{}", value).ok();
-        out.flush().ok();
-    };
     if args.stub {
+        let mut emit = emitter();
         stub::run(&args.input, args.realtime, &mut emit);
-    } else {
-        emit(EngineEvent::Error {
-            code: xvoice_core::events::ErrorCode::ModelMissing,
-            message: "real engine lands in phase 1; run with --stub".into(),
-            recoverable: false,
-        });
-        std::process::exit(3);
+        return;
     }
+
+    let mut emit = emitter();
+    let tier = match Tier::parse(&args.tier) {
+        Ok(tier) => tier,
+        Err(message) => {
+            emit(EngineEvent::Error {
+                code: ErrorCode::ModelMissing,
+                message,
+                recoverable: false,
+            });
+            std::process::exit(2);
+        }
+    };
+    let config = EngineConfig {
+        model_dir: args.model_dir,
+        tier,
+        quantized: !args.float,
+        hangover_ms: args.hangover_ms,
+        ..EngineConfig::default()
+    };
+
+    let mut engine = match Engine::create(config, Box::new(emitter())) {
+        Ok(engine) => engine,
+        Err((code, message)) => {
+            emit(EngineEvent::Error {
+                code,
+                message,
+                recoverable: false,
+            });
+            std::process::exit(2);
+        }
+    };
+
+    let mut source = FileSource::new(args.input, args.realtime);
+    let frames = source.frames();
+    if let Err(message) = source.start() {
+        engine.emit_error(ErrorCode::AudioDeviceLost, message, true);
+        return;
+    }
+    if let Err((code, message)) = engine.run_stream(frames) {
+        engine.emit_error(code, message, false);
+        source.stop();
+        std::process::exit(2);
+    }
+    source.stop();
 }

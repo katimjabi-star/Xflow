@@ -19,8 +19,7 @@ impl AudioFrame {
     }
 
     pub fn rms_db(&self) -> f32 {
-        let mean_square =
-            self.samples.iter().map(|s| s * s).sum::<f32>() / FRAME_SAMPLES as f32;
+        let mean_square = self.samples.iter().map(|s| s * s).sum::<f32>() / FRAME_SAMPLES as f32;
         20.0 * mean_square.sqrt().max(1e-9).log10()
     }
 }

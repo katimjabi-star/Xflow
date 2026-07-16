@@ -1,6 +1,6 @@
 use super::AudioFrame;
-use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
 pub const RING_CAPACITY_FRAMES: usize = 38;

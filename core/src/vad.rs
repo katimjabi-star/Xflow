@@ -1,6 +1,6 @@
 use crate::events::SAMPLE_RATE;
-use ort::session::builder::GraphOptimizationLevel;
 use ort::session::Session;
+use ort::session::builder::GraphOptimizationLevel;
 use ort::value::TensorRef;
 use std::path::Path;
 
@@ -137,9 +137,7 @@ impl Endpointer {
                     self.in_speech = true;
                     self.silence_ms = 0;
                     self.utterance_ms = (ONSET_WINDOWS as u64) * VAD_WINDOW_MS;
-                    let at_ms = self
-                        .clock_ms
-                        .saturating_sub(self.utterance_ms);
+                    let at_ms = self.clock_ms.saturating_sub(self.utterance_ms);
                     return Some(EndpointEvent::Onset { at_ms });
                 }
             } else {

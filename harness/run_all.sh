@@ -17,4 +17,4 @@ echo "== fmt + clippy"
 cargo fmt --check
 cargo clippy --release --workspace -- -D warnings
 echo "== scoreboard"
-cd harness && ../.venv/bin/python scoreboard.py "${FLAGS[@]}"
+cd harness && ../.venv/bin/python scoreboard.py ${FLAGS[@]+"${FLAGS[@]}"}

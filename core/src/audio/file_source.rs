@@ -1,4 +1,4 @@
-use super::ring::{frame_ring, FrameConsumer, FrameProducer};
+use super::ring::{FrameConsumer, FrameProducer, frame_ring};
 use super::{AudioFrame, AudioSource};
 use crate::events::{FRAME_MS, FRAME_SAMPLES};
 use crate::wav;
@@ -32,7 +32,7 @@ impl AudioSource for FileSource {
         let samples = match wav::read_mono_f32(&self.path) {
             Ok(s) => s,
             Err(wav::WavError::Unreadable(m)) | Err(wav::WavError::Unsupported(m)) => {
-                return Err(m)
+                return Err(m);
             }
         };
         let mut producer = self.producer.take().ok_or("source already started")?;
@@ -60,6 +60,8 @@ impl AudioSource for FileSource {
     }
 
     fn frames(&mut self) -> FrameConsumer {
-        self.consumer.take().expect("frames() may only be called once")
+        self.consumer
+            .take()
+            .expect("frames() may only be called once")
     }
 }
