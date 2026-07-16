@@ -17,14 +17,13 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.xvoice.android.EngineErrorCode
 import com.xvoice.android.EngineState
 import com.xvoice.android.Recorder
-import com.xvoice.android.StubVoiceEngine
 import com.xvoice.android.VoiceEngine
 import com.xvoice.android.VoiceEngineListener
 import com.xvoice.android.ui.WaveformView
 
 class MainActivity : AppCompatActivity(), VoiceEngineListener {
 
-    private lateinit var engine: VoiceEngine
+    private var engine: VoiceEngine? = null
     private lateinit var renderer: TranscriptRenderer
     private lateinit var transcript: TextView
     private lateinit var waveform: WaveformView
@@ -54,8 +53,19 @@ class MainActivity : AppCompatActivity(), VoiceEngineListener {
         errorMessage = findViewById(R.id.error_message)
         errorAction = findViewById(R.id.error_action)
         renderer = TranscriptRenderer(ContextCompat.getColor(this, R.color.demo_text))
-        engine = StubVoiceEngine()
-        engine.setListener(this)
+        micFab.isEnabled = false
+        micFab.alpha = 0.4f
+        EngineFactory.createAsync(this) { readyEngine, native ->
+            engine = readyEngine
+            readyEngine.setListener(this)
+            micFab.isEnabled = true
+            micFab.alpha = 1f
+            transcript.text = if (native) {
+                getString(R.string.engine_ready_native)
+            } else {
+                getString(R.string.engine_ready_stub)
+            }
+        }
         micFab.setOnClickListener { onMicTapped() }
     }
 
@@ -65,13 +75,13 @@ class MainActivity : AppCompatActivity(), VoiceEngineListener {
     }
 
     override fun onDestroy() {
-        engine.release()
+        engine?.release()
         super.onDestroy()
     }
 
     private fun onMicTapped() {
         when {
-            engine.state == EngineState.LISTENING -> endListening()
+            engine?.state == EngineState.LISTENING -> endListening()
             hasMicPermission() -> beginListening()
             else -> requestMicAccess()
         }
@@ -98,15 +108,17 @@ class MainActivity : AppCompatActivity(), VoiceEngineListener {
     }
 
     private fun beginListening() {
+        val active = engine ?: return
         hideError()
-        engine.startListening()
-        recorder = Recorder { frame -> engine.pushFrame(frame) }.also { it.start() }
+        committedText.setLength(0)
+        active.startListening()
+        recorder = Recorder { frame -> active.pushFrame(frame) }.also { it.start() }
     }
 
     private fun endListening() {
         recorder?.stop()
         recorder = null
-        if (engine.state == EngineState.LISTENING) engine.stopListening()
+        if (engine?.state == EngineState.LISTENING) engine?.stopListening()
     }
 
     private fun openAppSettings() {

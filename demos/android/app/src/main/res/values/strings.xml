@@ -16,4 +16,6 @@
     <string name="action_open_settings">Open settings</string>
     <string name="action_download_model">Download model</string>
     <string name="action_try_again">Try again</string>
+    <string name="engine_ready_native">On-device engine ready. Tap the mic and speak.</string>
+    <string name="engine_ready_stub">Native engine unavailable on this build. Running the stub.</string>
 </resources>

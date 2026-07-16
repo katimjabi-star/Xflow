@@ -54,15 +54,29 @@ impl Tokenizer {
     }
 
     pub fn decode(&self, ids: &[i64]) -> String {
-        let mut text = String::new();
+        let mut bytes: Vec<u8> = Vec::new();
         for &id in ids {
             if id == self.start_id || id == self.eos_id {
                 continue;
             }
             if let Some(token) = self.id_to_token.get(id as usize) {
-                text.push_str(token);
+                match byte_fallback_value(token) {
+                    Some(byte) => bytes.push(byte),
+                    None => bytes.extend_from_slice(token.as_bytes()),
+                }
             }
         }
-        text.replace('\u{2581}', " ").trim().to_string()
+        String::from_utf8_lossy(&bytes)
+            .replace('\u{2581}', " ")
+            .trim()
+            .to_string()
     }
+}
+
+fn byte_fallback_value(token: &str) -> Option<u8> {
+    let hex = token.strip_prefix("<0x")?.strip_suffix('>')?;
+    if hex.len() != 2 {
+        return None;
+    }
+    u8::from_str_radix(hex, 16).ok()
 }

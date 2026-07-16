@@ -137,3 +137,23 @@ Format per entry: timestamp | task | result | tests | next step.
   prioritized next steps, clean-clone reproduction commands.
 - ALL PHASES COMPLETE. Tests: 44 core + 37 registry + 3 android + 3 binding
   smokes + 6 playwright. Result: PASS.
+
+### 2026-07-16T03 — ON-DEVICE: real engine running on Galaxy S25 (SM-S931B)
+- Cross-compiled libxvoice_ffi.so for arm64-v8a (cargo-ndk 4.1.2, NDK 27.1;
+  ort ships prebuilt static ONNX Runtime for aarch64-linux-android — 27 MB
+  self-contained .so + libc++_shared). jniLibs README's Phase-5 next step is
+  now DONE for arm64.
+- Demo app wired to the native engine: tiny models bundled as assets (31 MB),
+  copied to filesDir on first run (atomic .part rename), async EngineFactory
+  with BindingVoiceEngine → StubVoiceEngine fallback; 59 MB debug APK.
+- Deployed via adb to SM-S931B (Android 16): model copy 137 ms total, native
+  engine ready in 0.45 s, live mic transcription verified on real speech —
+  user spoke, on-device tiny model transcribed conversational English
+  correctly in real time.
+- Device screenshot caught a decode bug: byte-fallback tokens (<0xE2><0x99>
+  <0xAA> = ♪ from humming) rendered literally. Fixed in core tokenizer
+  (byte-fallback → UTF-8 with lossy fallback), 2 new unit tests, all bindings
+  rebuilt (host dylib, wasm pkg re-smoked PASS, arm64 .so redeployed);
+  verified clean transcription on device after reinstall.
+- Result: PASS. Next: formal on-device benchmark numbers (TTFP/RSS via adb),
+  NNAPI EP wiring.

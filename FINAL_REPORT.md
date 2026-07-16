@@ -74,14 +74,14 @@ web PASS.
 | T3-BEAM: finalization is greedy, not beam-4 | merged KV-cache export exposes no per-beam cache duplication | re-export separate cached/uncached decoders and implement beam with per-beam KV |
 | ENV-1: Xcode license unaccepted on build host | needs `sudo xcodebuild -license accept` | run once; CLT toolchain proved sufficient for everything shipped |
 | T7-SIG: manifest signature verification stubbed (by spec) | reserved field only | ed25519 detached signature over canonical JSON |
-| Android/iOS native `.so`/xcframework not cross-compiled | out of overnight scope | `cargo ndk -t arm64-v8a -p xvoice-ffi` (documented in jniLibs README); `cargo build --target aarch64-apple-ios` + xcframework packaging |
+| iOS xcframework not cross-compiled | out of overnight scope | `cargo build --target aarch64-apple-ios` + xcframework packaging (Android arm64 `.so` IS built and verified live on a Galaxy S25) |
 
 ## Prioritized next steps
 
-1. **On-device NPU/DSP benchmarking**: cross-compile `xvoice-ffi` for
-   arm64-v8a / aarch64-apple-ios, wire NNAPI→XNNPACK→CPU and CoreML→CPU EP
-   chains (config plumbing exists), measure WER/TTFP/RSS on hardware —
-   closes MEM-1.
+1. **On-device NPU/DSP benchmarking**: the arm64 engine already runs live
+   on a Galaxy S25 (real-time transcription verified); next, wire
+   NNAPI→XNNPACK→CPU and CoreML→CPU EP chains (config plumbing exists) and
+   capture formal WER/TTFP/RSS numbers on hardware — closes MEM-1.
 2. **Memory: QOperator requantization** of Moonshine exports so packed INT8
    executes natively on desktop CPU too.
 3. **Manifest signing** (T7-SIG) with a key registry.
