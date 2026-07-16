@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CLI = ROOT / "target" / "release" / "xvoice-cli"
+CLI = ROOT / "target" / "release" / "xflow-cli"
 DATA = ROOT / "harness" / "data"
 REFS = json.loads((DATA / "references.json").read_text())
 

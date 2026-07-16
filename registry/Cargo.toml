@@ -1,5 +1,5 @@
 [package]
-name = "xvoice-registry"
+name = "xflow-registry"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ serde_json = "1"
 clap = { version = "4", features = ["derive"], optional = true }
 
 [[bin]]
-name = "xvoice-registry"
+name = "xflow-registry"
 path = "src/main.rs"
 required-features = ["cli"]
 

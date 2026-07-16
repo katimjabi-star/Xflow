@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">XVoice</string>
+    <string name="app_name">XFlow</string>
     <string name="eyebrow">ON-DEVICE VOICE CONSOLE</string>
     <string name="mic_fab_description">Toggle voice input</string>
     <string name="empty_title">Speak. It stays here.</string>
@@ -21,7 +21,7 @@
     <string name="action_clear">CLEAR</string>
     <string name="copied_toast">Copied to clipboard</string>
     <string name="explainer_title">Your voice stays here</string>
-    <string name="explainer_body">XVoice listens through the microphone and turns speech into text with models that run entirely on this phone.</string>
+    <string name="explainer_body">XFlow listens through the microphone and turns speech into text with models that run entirely on this phone.</string>
     <string name="explainer_privacy">zero audio egress — nothing is uploaded, ever</string>
     <string name="explainer_continue">Allow microphone</string>
     <string name="error_permission_denied">Microphone access is off</string>

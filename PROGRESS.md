@@ -1,4 +1,4 @@
-# XVoice Build Progress
+# XFlow Build Progress
 
 Append-only log. Session is resumable from this file alone.
 Format per entry: timestamp | task | result | tests | next step.
@@ -50,7 +50,7 @@ Format per entry: timestamp | task | result | tests | next step.
   models.json, sha256, resumable downloads, tier selection). Real-model smoke
   tests PASS: tiny INT8 transcribes LibriSpeech clip correctly in 0.35 s,
   VAD separates speech/silence. 5 lib unit tests + 2 model tests green.
-- Registry (delegated agent): xvoice-registry crate complete — validator with
+- Registry (delegated agent): xflow-registry crate complete — validator with
   precise error paths, alignment-scoring matcher, Command/Auto modes,
   export-tools LLM schema CLI. 37 unit tests. Router eval: 100% accuracy
   (50/50), 0 false intents (20 dictation). Phase 3 gate PASS.
@@ -112,7 +112,7 @@ Format per entry: timestamp | task | result | tests | next step.
 - Screenshot review caught a real engine bug: mid-word stable/volatile
   boundary corrupted words ("L ifting"); fixed in core asr.rs and web binding
   by slicing volatile from the full decoded text. All tests re-green.
-- Android (delegated agent, verified artifacts): xvoice-android AAR (packages
+- Android (delegated agent, verified artifacts): xflow-android AAR (packages
   UniFFI binding + Recorder VOICE_RECOGNITION f32 + WaveformView,
   syncGeneratedBindings gradle task), IME per U5 (waveform strip, mic toggle,
   stable/volatile SpannableString preview, setComposingText/commitText, RTL
@@ -139,7 +139,7 @@ Format per entry: timestamp | task | result | tests | next step.
   smokes + 6 playwright. Result: PASS.
 
 ### 2026-07-16T03 — ON-DEVICE: real engine running on Galaxy S25 (SM-S931B)
-- Cross-compiled libxvoice_ffi.so for arm64-v8a (cargo-ndk 4.1.2, NDK 27.1;
+- Cross-compiled libxflow_ffi.so for arm64-v8a (cargo-ndk 4.1.2, NDK 27.1;
   ort ships prebuilt static ONNX Runtime for aarch64-linux-android — 27 MB
   self-contained .so + libc++_shared). jniLibs README's Phase-5 next step is
   now DONE for arm64.
@@ -168,3 +168,13 @@ Format per entry: timestamp | task | result | tests | next step.
   met); accented best at 1200 (8.81 vs 11.25 at 600) -> per-tier hangover.
 - Regression: moonshine tiny 8.7 / base 4.27 with pre-roll 400 (both improved).
 - Final scoreboard: accurate clean 2.63-2.96 WER, accented 8.81 WER.
+
+### 2026-07-16T04 — Rebrand xvoice -> xflow, repo published
+- Full rename across workspace: crates (xflow-core/-ffi/-wasm/-registry), CLI
+  (xflow_cli), UniFFI namespace + Kotlin/Swift/wasm bindings, Android packages
+  (com.xflow.*), IME service, demos, docs, harness.
+- Fixed post-rename fallout: sha256 test vector recomputed for "xflow",
+  parakeet vocab loader collapsed to let-chains, stub_events &Path lint.
+- Verified: cargo fmt clean, clippy -D warnings clean, all workspace tests
+  pass (42 core + 37 registry + integration suites).
+- Pushed to github.com/katimjabi-star/Xflow (main).

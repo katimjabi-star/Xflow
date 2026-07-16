@@ -1,8 +1,8 @@
-import uniffi.xvoice_ffi.XVoice
-import uniffi.xvoice_ffi.XvConfig
-import uniffi.xvoice_ffi.XvErrorCode
-import uniffi.xvoice_ffi.XvListener
-import uniffi.xvoice_ffi.XvState
+import uniffi.xflow_ffi.XFlow
+import uniffi.xflow_ffi.XvConfig
+import uniffi.xflow_ffi.XvErrorCode
+import uniffi.xflow_ffi.XvListener
+import uniffi.xflow_ffi.XvState
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -79,7 +79,7 @@ fun main() {
         customVocabulary = emptyList()
     )
     val listener = CollectingListener()
-    val engine = XVoice.create(config, listener)
+    val engine = XFlow.create(config, listener)
     engine.startListening()
     var i = 0
     while (i < samples.size) {

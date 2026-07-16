@@ -4,10 +4,10 @@
     <application
         android:label="@string/ime_label"
         android:supportsRtl="true"
-        android:theme="@style/Theme.XVoiceIme">
+        android:theme="@style/Theme.XFlowIme">
 
         <service
-            android:name=".XVoiceInputMethodService"
+            android:name=".XFlowInputMethodService"
             android:exported="true"
             android:label="@string/ime_label"
             android:permission="android.permission.BIND_INPUT_METHOD">

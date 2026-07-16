@@ -346,10 +346,10 @@ mod tests {
 
     #[test]
     fn enforces_exact_casing() {
-        let v = corrector(&["XVoice", "iPhone"]);
+        let v = corrector(&["XFlow", "iPhone"]);
         assert_eq!(
-            v.process("i use xvoice on my iphone"),
-            "i use XVoice on my iPhone"
+            v.process("i use xflow on my iphone"),
+            "i use XFlow on my iPhone"
         );
     }
 

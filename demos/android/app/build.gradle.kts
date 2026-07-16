@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.xvoice.demo"
+    namespace = "com.xflow.demo"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.xvoice.demo"
+        applicationId = "com.xflow.demo"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -36,7 +36,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":xvoice-android"))
+    implementation(project(":xflow-android"))
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.activity:activity-ktx:1.10.1")

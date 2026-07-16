@@ -1,4 +1,4 @@
-# XVoice
+# XFlow
 
 Cross-platform, open-source, on-device voice intelligence SDK. Real-time
 streaming speech-to-text and voice commands for Android, iOS, and the web —

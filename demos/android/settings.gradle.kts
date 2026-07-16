@@ -14,12 +14,12 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "xvoice-android-build"
+rootProject.name = "xflow-android-build"
 
-include(":xvoice-android")
+include(":xflow-android")
 include(":ime")
 include(":app")
 
-project(":xvoice-android").projectDir = file("../../bindings/android")
+project(":xflow-android").projectDir = file("../../bindings/android")
 project(":ime").projectDir = file("../../ime/android")
 project(":app").projectDir = file("app")

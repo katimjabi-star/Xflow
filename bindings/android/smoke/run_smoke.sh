@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-TOOLS_DIR="${XVOICE_SMOKE_TOOLS:-/private/tmp/claude-501/-Users-jabbir/e811f0c0-7211-4108-a93e-2a97dc6fc93e/scratchpad}"
+TOOLS_DIR="${XFLOW_SMOKE_TOOLS:-/private/tmp/claude-501/-Users-jabbir/e811f0c0-7211-4108-a93e-2a97dc6fc93e/scratchpad}"
 KOTLIN_VERSION=2.4.10
 JNA_VERSION=5.17.0
 KOTLINC="$TOOLS_DIR/kotlinc/bin/kotlinc"
@@ -11,8 +11,8 @@ SMOKE_JAR="$TOOLS_DIR/smoke.jar"
 
 mkdir -p "$TOOLS_DIR"
 
-if [ ! -f "$REPO_ROOT/target/release/libxvoice_ffi.dylib" ]; then
-  echo "ERROR: target/release/libxvoice_ffi.dylib not found; build the Rust FFI crate first"
+if [ ! -f "$REPO_ROOT/target/release/libxflow_ffi.dylib" ]; then
+  echo "ERROR: target/release/libxflow_ffi.dylib not found; build the Rust FFI crate first"
   exit 1
 fi
 
@@ -29,7 +29,7 @@ fi
 
 echo "compiling smoke test"
 "$KOTLINC" \
-  "$REPO_ROOT/bindings/android/generated/uniffi/xvoice_ffi/xvoice_ffi.kt" \
+  "$REPO_ROOT/bindings/android/generated/uniffi/xflow_ffi/xflow_ffi.kt" \
   "$REPO_ROOT/bindings/android/smoke/SmokeTest.kt" \
   -classpath "$JNA_JAR" -include-runtime -d "$SMOKE_JAR"
 

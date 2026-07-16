@@ -4,13 +4,13 @@ pub mod audio;
 pub mod endpoint;
 #[cfg(feature = "native-inference")]
 pub mod engine;
+pub mod events;
 #[cfg(feature = "native-inference")]
 pub mod mel;
-#[cfg(feature = "native-inference")]
-pub mod parakeet;
-pub mod events;
 #[cfg(feature = "model-manager")]
 pub mod model_manager;
+#[cfg(feature = "native-inference")]
+pub mod parakeet;
 pub mod postproc;
 pub mod stub;
 pub mod tokenizer;

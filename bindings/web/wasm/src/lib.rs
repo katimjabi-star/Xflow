@@ -1,8 +1,8 @@
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
-use xvoice_core::endpoint::{EndpointEvent, Endpointer, OffsetReason};
-use xvoice_core::postproc::{PostConfig, PostPipeline};
-use xvoice_core::tokenizer::Tokenizer;
+use xflow_core::endpoint::{EndpointEvent, Endpointer, OffsetReason};
+use xflow_core::postproc::{PostConfig, PostPipeline};
+use xflow_core::tokenizer::Tokenizer;
 
 #[derive(Serialize)]
 struct JsEndpointEvent {
@@ -168,14 +168,14 @@ struct JsIntentMatch {
 
 #[wasm_bindgen]
 pub struct WasmRouter {
-    inner: xvoice_registry::Router,
+    inner: xflow_registry::Router,
 }
 
 #[wasm_bindgen]
 impl WasmRouter {
     #[wasm_bindgen(constructor)]
     pub fn new(manifest_json: &str) -> Result<WasmRouter, JsError> {
-        let manifest = xvoice_registry::Manifest::parse(manifest_json).map_err(|errors| {
+        let manifest = xflow_registry::Manifest::parse(manifest_json).map_err(|errors| {
             let joined = errors
                 .iter()
                 .map(|e| format!("{}: {}", e.path, e.message))
@@ -184,7 +184,7 @@ impl WasmRouter {
             JsError::new(&joined)
         })?;
         Ok(Self {
-            inner: xvoice_registry::Router::new(&manifest),
+            inner: xflow_registry::Router::new(&manifest),
         })
     }
 

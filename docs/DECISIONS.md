@@ -17,7 +17,7 @@ BLOCKED.md.
 
 ## D3. Harness engine protocol (2026-07-15)
 The harness talks to the engine through a CLI (`core` crate binary
-`xvoice-cli`) speaking JSONL events on stdout: one JSON object per event
+`xflow-cli`) speaking JSONL events on stdout: one JSON object per event
 (`ready`, `speech_start`, `partial`, `final`, `speech_end`, `error`, metrics).
 Audio is fed as a WAV path plus `--realtime` flag that paces ingestion in
 80 ms chunks, so TTFP/EOS-to-final are measured at the same boundary every

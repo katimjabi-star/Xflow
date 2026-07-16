@@ -1,4 +1,4 @@
-# Integrating XVoice
+# Integrating XFlow
 
 ## Prerequisites
 
@@ -11,12 +11,12 @@ or download these to app-private storage via the model manager.
 
 ## Android (Kotlin)
 
-Add the AAR (`bindings/android`, gradle module `:xvoice-android`) and build the
+Add the AAR (`bindings/android`, gradle module `:xflow-android`) and build the
 native library for your ABIs (see `bindings/android/src/main/jniLibs/README.md`
 for the `cargo ndk` command).
 
 ```kotlin
-val engine = XVoice.create(
+val engine = XFlow.create(
     XvConfig(
         modelDir = modelDir.absolutePath,
         tier = "tiny",
@@ -26,7 +26,7 @@ val engine = XVoice.create(
         spokenPunctuation = true,
         inverseTextNormalization = true,
         capitalization = true,
-        customVocabulary = listOf("XVoice"),
+        customVocabulary = listOf("XFlow"),
     ),
     object : XvListener {
         override fun onPartial(stable: String, volatile: String, tAudioMs: ULong) {
@@ -54,10 +54,10 @@ applies AEC/AGC/NS.
 
 ## iOS (Swift)
 
-Add the Swift package at `bindings/ios` and link `libxvoice_ffi`.
+Add the Swift package at `bindings/ios` and link `libxflow_ffi`.
 
 ```swift
-let engine = try XVoice.create(config: config, listener: listener)
+let engine = try XFlow.create(config: config, listener: listener)
 try engine.startListening()
 
 let audioEngine = AVAudioEngine()
@@ -76,12 +76,12 @@ try audioEngine.start()
 
 ```js
 import * as ort from "onnxruntime-web";
-import initWasm, * as wasm from "@xvoice/web/pkg/xvoice_wasm.js";
-import { XVoiceWeb } from "@xvoice/web";
-import { createMicCapture } from "@xvoice/web/src/capture.js";
+import initWasm, * as wasm from "@xflow/web/pkg/xflow_wasm.js";
+import { XFlowWeb } from "@xflow/web";
+import { createMicCapture } from "@xflow/web/src/capture.js";
 
 await initWasm();
-const engine = await XVoiceWeb.create({
+const engine = await XFlowWeb.create({
   ort,
   wasm,
   tier: "tiny",
@@ -98,7 +98,7 @@ engine.on("final", ({ text }) => commit(text));
 engine.startListening();
 const capture = await createMicCapture(
   engine,
-  new URL("@xvoice/web/src/worklet.js", import.meta.url).href,
+  new URL("@xflow/web/src/worklet.js", import.meta.url).href,
 );
 ```
 
@@ -121,19 +121,19 @@ engine.on("final", ({ text }) => {
 Validate manifests in CI:
 
 ```
-cargo run -p xvoice-registry -- validate --manifest app_manifest.json
+cargo run -p xflow-registry -- validate --manifest app_manifest.json
 ```
 
 Export the same actions as LLM tool definitions:
 
 ```
-cargo run -p xvoice-registry -- export-tools --manifest app_manifest.json
+cargo run -p xflow-registry -- export-tools --manifest app_manifest.json
 ```
 
 ## CLI (evaluation / scripting)
 
 ```
-cargo run --release -p xvoice-core --bin xvoice-cli -- \
+cargo run --release -p xflow-core --bin xflow-cli -- \
   --input clip.wav --tier tiny --model-dir models --realtime
 ```
 

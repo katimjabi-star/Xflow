@@ -10,7 +10,7 @@ import { MoonshineWeb, SileroVadWeb } from "./asr.js";
 
 const FRAME_MS = (FRAME_SAMPLES * 1000) / SAMPLE_RATE;
 
-export class XVoiceWeb {
+export class XFlowWeb {
   constructor(parts) {
     Object.assign(this, parts);
     this.listeners = {};
@@ -38,7 +38,7 @@ export class XVoiceWeb {
       options.capitalization ?? true,
       options.customVocabulary ?? [],
     );
-    return new XVoiceWeb({
+    return new XFlowWeb({
       wasmModule,
       tokenizer,
       vad,

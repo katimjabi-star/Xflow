@@ -56,11 +56,11 @@ test("partial text visible within 500 ms of speech onset, zero layout shift", as
   await page.getByTestId("mic-fab").click();
 
   await page.waitForFunction(
-    () => window.__xvoiceMetrics?.ttfpMs !== undefined,
+    () => window.__xflowMetrics?.ttfpMs !== undefined,
     null,
     { timeout: 90000 },
   );
-  const ttfp = await page.evaluate(() => window.__xvoiceMetrics.ttfpMs);
+  const ttfp = await page.evaluate(() => window.__xflowMetrics.ttfpMs);
   expect(ttfp).toBeLessThan(500);
   await expect(page.getByTestId("live-partial")).toBeVisible();
 
@@ -99,7 +99,7 @@ test("every error code renders a recovery UI", async ({ page }) => {
   await page.goto("/");
   await dismissSheet(page);
   for (const code of ERROR_CODES) {
-    await page.evaluate((c) => window.__xvoiceInjectError(c), code);
+    await page.evaluate((c) => window.__xflowInjectError(c), code);
     const card = page.getByTestId(`error-${code}`);
     await expect(card).toBeVisible();
     await expect(card.getByRole("button").first()).toBeVisible();

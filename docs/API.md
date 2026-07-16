@@ -1,4 +1,4 @@
-# XVoice API Reference
+# XFlow API Reference
 
 The UniFFI surface (Kotlin/Swift) and the web package expose the same model:
 create an engine with a config, receive events through a listener, push audio
@@ -45,7 +45,7 @@ Illegal transitions return typed errors; the engine never panics.
 `stable` never retracts once emitted for an utterance; `volatile` may change
 between partials. Render stable at full opacity and volatile dimmed.
 
-## Object: XVoice
+## Object: XFlow
 
 | Method | Notes |
 |---|---|
@@ -58,7 +58,7 @@ between partials. Render stable at full opacity and volatile dimmed.
 ### Kotlin
 
 ```kotlin
-val engine = XVoice.create(config, listener)
+val engine = XFlow.create(config, listener)
 engine.startListening()
 recorder.start { frame -> engine.pushFrame(frame.toList()) }
 engine.stopListening()
@@ -67,16 +67,16 @@ engine.stopListening()
 ### Swift
 
 ```swift
-let engine = try XVoice.create(config: config, listener: listener)
+let engine = try XFlow.create(config: config, listener: listener)
 try engine.startListening()
 try engine.pushFrame(samples: frame)
 try engine.stopListening()
 ```
 
-### Web (`@xvoice/web`)
+### Web (`@xflow/web`)
 
 ```js
-const engine = await XVoiceWeb.create({ ort, wasm, tier, modelUrls, ... });
+const engine = await XFlowWeb.create({ ort, wasm, tier, modelUrls, ... });
 engine.on("partial", ({ stable, volatile }) => ...);
 engine.on("final", ({ text, confidence }) => ...);
 engine.startListening();
@@ -88,14 +88,14 @@ await engine.stopListening();
 cancellation, noise suppression, auto gain requested) through an AudioWorklet
 at 16 kHz.
 
-## Voice action registry (`xvoice-registry`)
+## Voice action registry (`xflow-registry`)
 
 - `Manifest::parse(json) -> Result<Manifest, Vec<ValidationError>>` — errors
   carry precise paths (`actions[2].examples: at least 3 examples required`).
 - `Router::new(&manifest)`, `route(text) -> Option<IntentMatch>`,
   `route_with_mode(text, Mode) -> RouteOutcome` (Command returns `NoMatch`
   below threshold; Auto falls back to `Dictation`).
-- CLI: `xvoice-registry validate|route|export-tools --manifest <path>`.
+- CLI: `xflow-registry validate|route|export-tools --manifest <path>`.
   `export-tools` emits LLM tool-call JSON schema (name, description,
   input_schema with required slots).
 - Web: `new WasmRouter(manifestJson).route(text)` — the identical Rust matcher

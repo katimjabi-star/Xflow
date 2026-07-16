@@ -1,9 +1,9 @@
 #![cfg(feature = "native-inference")]
 
 use std::path::PathBuf;
-use xvoice_core::asr::Moonshine;
-use xvoice_core::vad::SileroVad;
-use xvoice_core::wav;
+use xflow_core::asr::Moonshine;
+use xflow_core::vad::SileroVad;
+use xflow_core::wav;
 
 fn repo_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..")

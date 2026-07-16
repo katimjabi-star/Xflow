@@ -113,8 +113,8 @@ mod tests {
 
     #[test]
     fn extracts_normalized_features() {
-        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join("../models/accurate/mel_fbanks_128.bin");
+        let path =
+            PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../models/accurate/mel_fbanks_128.bin");
         if !path.exists() {
             eprintln!("fbanks missing; skipping");
             return;
@@ -124,8 +124,7 @@ mod tests {
         let (features, frames) = extractor.extract(&samples);
         assert_eq!(frames, 100);
         assert!(features.len() >= N_MELS * frames);
-        let mean: f32 =
-            features[..frames].iter().sum::<f32>() / frames as f32;
+        let mean: f32 = features[..frames].iter().sum::<f32>() / frames as f32;
         assert!(mean.abs() < 0.35, "per-feature mean {mean} not near zero");
     }
 }

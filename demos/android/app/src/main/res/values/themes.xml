@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.XVoiceDemo" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.XFlowDemo" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/aurora_cyan</item>
         <item name="colorOnPrimary">@color/on_amber</item>
         <item name="colorSecondary">@color/aurora_violet</item>
@@ -14,25 +14,25 @@
         <item name="android:fontFamily">@font/instrument_sans</item>
         <item name="android:windowSplashScreenBackground">@color/bg</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/logo_mark</item>
-        <item name="bottomSheetDialogTheme">@style/Theme.XVoiceDemo.Sheet</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.XFlowDemo.Sheet</item>
     </style>
 
-    <style name="Theme.XVoiceDemo.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.XVoiceDemo.SheetShape</item>
+    <style name="Theme.XFlowDemo.Sheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.XFlowDemo.SheetShape</item>
     </style>
 
-    <style name="Widget.XVoiceDemo.SheetShape" parent="Widget.Material3.BottomSheet.Modal">
+    <style name="Widget.XFlowDemo.SheetShape" parent="Widget.Material3.BottomSheet.Modal">
         <item name="backgroundTint">@color/panel</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.XVoiceDemo.Sheet</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.XFlowDemo.Sheet</item>
     </style>
 
-    <style name="ShapeAppearance.XVoiceDemo.Sheet" parent="">
+    <style name="ShapeAppearance.XFlowDemo.Sheet" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">28dp</item>
         <item name="cornerSizeTopRight">28dp</item>
     </style>
 
-    <style name="Widget.XVoiceDemo.ConsoleAction" parent="">
+    <style name="Widget.XFlowDemo.ConsoleAction" parent="">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:fontFamily">@font/plex_mono_medium</item>

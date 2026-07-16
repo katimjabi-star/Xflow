@@ -1,4 +1,4 @@
-# XVoice UX Specification — State-Feedback Map
+# XFlow UX Specification — State-Feedback Map
 
 Every surface (web demo, Android demo, IME) implements this exact mapping
 from engine state to visual feedback. Perceived speed comes from partials;

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from common import ROOT
 
-ROUTER_CLI = ROOT / "target" / "release" / "xvoice-registry"
+ROUTER_CLI = ROOT / "target" / "release" / "xflow-registry"
 CORPUS = json.loads((ROOT / "harness" / "router_corpus.json").read_text())
 
 

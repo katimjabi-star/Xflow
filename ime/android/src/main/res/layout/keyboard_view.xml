@@ -21,7 +21,7 @@
         android:textDirection="anyRtl"
         android:textSize="18sp" />
 
-    <com.xvoice.android.ui.WaveformView
+    <com.xflow.android.ui.WaveformView
         android:id="@+id/waveform"
         android:layout_width="match_parent"
         android:layout_height="56dp"

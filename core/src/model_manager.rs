@@ -223,11 +223,11 @@ mod tests {
 
     #[test]
     fn sha256_of_known_content() {
-        let path = std::env::temp_dir().join("xvoice_sha_test.bin");
-        fs::write(&path, b"xvoice").unwrap();
+        let path = std::env::temp_dir().join("xflow_sha_test.bin");
+        fs::write(&path, b"xflow").unwrap();
         assert_eq!(
             sha256_file(&path).unwrap(),
-            "cb4e02a675118f0a6ac45c01e243b1ea772ad57e95147dd1fd161dafaaadca8f"
+            "a857190ce3e8df09d81305d17d0654cc70918366e96e9b14f006f65e0d1de345"
         );
     }
 }

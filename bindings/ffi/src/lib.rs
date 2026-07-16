@@ -1,10 +1,10 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Mutex;
-use xvoice_core::audio::AudioFrame;
-use xvoice_core::engine::{Engine, EngineConfig, ListeningSession, Tier};
-use xvoice_core::events::{EngineEvent, ErrorCode as CoreErrorCode, State as CoreState};
-use xvoice_core::postproc::PostConfig;
+use xflow_core::audio::AudioFrame;
+use xflow_core::engine::{Engine, EngineConfig, ListeningSession, Tier};
+use xflow_core::events::{EngineEvent, ErrorCode as CoreErrorCode, State as CoreState};
+use xflow_core::postproc::PostConfig;
 
 uniffi::setup_scaffolding!();
 
@@ -110,12 +110,12 @@ struct Inner {
 }
 
 #[derive(uniffi::Object)]
-pub struct XVoice {
+pub struct XFlow {
     inner: Mutex<Inner>,
 }
 
 #[uniffi::export]
-impl XVoice {
+impl XFlow {
     #[uniffi::constructor]
     pub fn create(
         config: XvConfig,
@@ -177,7 +177,7 @@ impl XVoice {
     }
 
     pub fn push_frame(&self, samples: Vec<f32>) -> Result<(), XvError> {
-        const FRAME: usize = xvoice_core::events::FRAME_SAMPLES;
+        const FRAME: usize = xflow_core::events::FRAME_SAMPLES;
         let mut inner = self.inner.lock().map_err(poisoned)?;
         inner.pending.extend_from_slice(&samples);
         while inner.pending.len() >= FRAME {

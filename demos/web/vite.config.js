@@ -43,6 +43,6 @@ export default defineConfig({
     },
   },
   optimizeDeps: {
-    exclude: ["onnxruntime-web", "@xvoice/web"],
+    exclude: ["onnxruntime-web", "@xflow/web"],
   },
 });

@@ -1,5 +1,5 @@
 use std::path::PathBuf;
-use xvoice_core::tokenizer::Tokenizer;
+use xflow_core::tokenizer::Tokenizer;
 
 fn tiny_tokenizer() -> Option<Tokenizer> {
     let path = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../models/tiny/tokenizer.json");

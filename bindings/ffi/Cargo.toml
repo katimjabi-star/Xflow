@@ -1,15 +1,15 @@
 [package]
-name = "xvoice-ffi"
+name = "xflow-ffi"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 
 [lib]
-name = "xvoice_ffi"
+name = "xflow_ffi"
 crate-type = ["cdylib", "staticlib", "lib"]
 
 [dependencies]
-xvoice-core = { path = "../../core" }
+xflow-core = { path = "../../core" }
 uniffi = "0.32"
 
 [build-dependencies]

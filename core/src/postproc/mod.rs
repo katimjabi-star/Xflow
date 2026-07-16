@@ -130,12 +130,12 @@ mod tests {
     #[test]
     fn custom_vocabulary_applies_after_other_stages() {
         let mut pipeline = PostPipeline::new(PostConfig::default());
-        pipeline.set_custom_vocabulary(vec!["Claude".to_string(), "XVoice".to_string()]);
+        pipeline.set_custom_vocabulary(vec!["Claude".to_string(), "XFlow".to_string()]);
         assert_eq!(
             pipeline.apply("i met claud yesterday"),
             "I met Claude yesterday"
         );
-        assert_eq!(pipeline.apply("i use xvoice daily"), "I use XVoice daily");
+        assert_eq!(pipeline.apply("i use xflow daily"), "I use XFlow daily");
     }
 
     #[test]

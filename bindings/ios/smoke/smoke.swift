@@ -76,7 +76,7 @@ struct Smoke {
         )
 
         let listener = CollectingListener()
-        let engine = try XVoice.create(config: config, listener: listener)
+        let engine = try XFlow.create(config: config, listener: listener)
         try engine.startListening()
 
         var i = 0

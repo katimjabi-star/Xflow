@@ -1,15 +1,15 @@
 [package]
-name = "xvoice-core"
+name = "xflow-core"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 
 [lib]
-name = "xvoice_core"
+name = "xflow_core"
 
 [[bin]]
-name = "xvoice-cli"
-path = "src/bin/xvoice_cli.rs"
+name = "xflow-cli"
+path = "src/bin/xflow_cli.rs"
 
 [features]
 default = ["native-inference", "model-manager"]

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xvoice.android"
+    namespace = "com.xflow.android"
     compileSdk = 36
 
     defaultConfig {
@@ -26,8 +26,8 @@ kotlin {
 }
 
 val syncGeneratedBindings by tasks.registering(Copy::class) {
-    from(layout.projectDirectory.file("generated/uniffi/xvoice_ffi/xvoice_ffi.kt"))
-    into(layout.projectDirectory.dir("src/main/kotlin/uniffi/xvoice_ffi"))
+    from(layout.projectDirectory.file("generated/uniffi/xflow_ffi/xflow_ffi.kt"))
+    into(layout.projectDirectory.dir("src/main/kotlin/uniffi/xflow_ffi"))
 }
 
 tasks.named("preBuild") {

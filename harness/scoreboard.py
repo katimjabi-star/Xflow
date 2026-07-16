@@ -55,7 +55,7 @@ def main():
     width = [max(len(r[i]) for r in rows + [["metric", "value", "gate", "status"]]) for i in range(4)]
     header = ["metric", "value", "gate", "status"]
     print()
-    print("XVOICE SCOREBOARD" + ("  (stub engine)" if stub else ""))
+    print("XFLOW SCOREBOARD" + ("  (stub engine)" if stub else ""))
     print("  ".join(h.ljust(width[i]) for i, h in enumerate(header)))
     print("  ".join("-" * width[i] for i in range(4)))
     for r in rows:

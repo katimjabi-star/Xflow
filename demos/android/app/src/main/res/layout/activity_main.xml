@@ -134,18 +134,18 @@
 
             <TextView
                 android:id="@+id/action_copy"
-                style="@style/Widget.XVoiceDemo.ConsoleAction"
+                style="@style/Widget.XFlowDemo.ConsoleAction"
                 android:text="@string/action_copy" />
 
             <TextView
                 android:id="@+id/action_share"
-                style="@style/Widget.XVoiceDemo.ConsoleAction"
+                style="@style/Widget.XFlowDemo.ConsoleAction"
                 android:layout_marginStart="10dp"
                 android:text="@string/action_share" />
 
             <TextView
                 android:id="@+id/action_clear"
-                style="@style/Widget.XVoiceDemo.ConsoleAction"
+                style="@style/Widget.XFlowDemo.ConsoleAction"
                 android:layout_marginStart="10dp"
                 android:text="@string/action_clear" />
         </LinearLayout>
@@ -185,7 +185,7 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.xvoice.android.ui.WaveformView
+        <com.xflow.android.ui.WaveformView
             android:id="@+id/waveform"
             android:layout_width="match_parent"
             android:layout_height="56dp" />
@@ -198,7 +198,7 @@
             android:clipChildren="false"
             android:clipToPadding="false">
 
-            <com.xvoice.demo.ui.VuMicButton
+            <com.xflow.demo.ui.VuMicButton
                 android:id="@+id/mic_fab"
                 android:layout_width="104dp"
                 android:layout_height="104dp"

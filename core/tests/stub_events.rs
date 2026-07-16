@@ -1,6 +1,6 @@
-use std::path::PathBuf;
-use xvoice_core::events::{EngineEvent, SAMPLE_RATE};
-use xvoice_core::{stub, wav};
+use std::path::{Path, PathBuf};
+use xflow_core::events::{EngineEvent, SAMPLE_RATE};
+use xflow_core::{stub, wav};
 
 fn write_test_wav(name: &str, samples: &[f32]) -> PathBuf {
     let path = std::env::temp_dir().join(name);
@@ -26,7 +26,7 @@ fn tone_with_leading_silence() -> Vec<f32> {
     [silence, tone].concat()
 }
 
-fn collect(path: &PathBuf) -> Vec<EngineEvent> {
+fn collect(path: &Path) -> Vec<EngineEvent> {
     let mut events = Vec::new();
     stub::run(path, false, |e| events.push(e));
     events
@@ -34,7 +34,7 @@ fn collect(path: &PathBuf) -> Vec<EngineEvent> {
 
 #[test]
 fn emits_lifecycle_in_order() {
-    let path = write_test_wav("xvoice_lifecycle.wav", &tone_with_leading_silence());
+    let path = write_test_wav("xflow_lifecycle.wav", &tone_with_leading_silence());
     let events = collect(&path);
     let kinds: Vec<&str> = events
         .iter()
@@ -62,7 +62,7 @@ fn emits_lifecycle_in_order() {
 
 #[test]
 fn onset_respects_leading_silence() {
-    let path = write_test_wav("xvoice_onset.wav", &tone_with_leading_silence());
+    let path = write_test_wav("xflow_onset.wav", &tone_with_leading_silence());
     let events = collect(&path);
     let onset = events
         .iter()
@@ -79,7 +79,7 @@ fn onset_respects_leading_silence() {
 
 #[test]
 fn corrupt_input_reports_error_without_panic() {
-    let path = std::env::temp_dir().join("xvoice_corrupt.wav");
+    let path = std::env::temp_dir().join("xflow_corrupt.wav");
     std::fs::write(&path, b"RIFFgarbage").unwrap();
     let events = collect(&path);
     assert!(events.iter().any(|e| matches!(
@@ -93,7 +93,7 @@ fn corrupt_input_reports_error_without_panic() {
 
 #[test]
 fn stereo_int16_downmixes() {
-    let path = std::env::temp_dir().join("xvoice_stereo.wav");
+    let path = std::env::temp_dir().join("xflow_stereo.wav");
     let spec = hound::WavSpec {
         channels: 2,
         sample_rate: SAMPLE_RATE,

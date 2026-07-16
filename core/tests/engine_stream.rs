@@ -2,10 +2,10 @@
 
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
-use xvoice_core::audio::AudioSource;
-use xvoice_core::audio::file_source::FileSource;
-use xvoice_core::engine::{Engine, EngineConfig, Tier};
-use xvoice_core::events::{EngineEvent, State};
+use xflow_core::audio::AudioSource;
+use xflow_core::audio::file_source::FileSource;
+use xflow_core::engine::{Engine, EngineConfig, Tier};
+use xflow_core::events::{EngineEvent, State};
 
 fn repo_root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..")

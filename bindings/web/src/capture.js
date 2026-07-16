@@ -12,7 +12,7 @@ export async function createMicCapture(engine, workletUrl) {
   const context = new AudioContext({ sampleRate: SAMPLE_RATE });
   await context.audioWorklet.addModule(workletUrl);
   const source = context.createMediaStreamSource(stream);
-  const node = new AudioWorkletNode(context, "xvoice-capture");
+  const node = new AudioWorkletNode(context, "xflow-capture");
   node.port.onmessage = (message) => {
     engine.pushSamples(message.data);
   };

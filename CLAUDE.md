@@ -1,4 +1,4 @@
-# XVoice — Project Memory
+# XFlow — Project Memory
 
 Cross-platform, open-source, on-device voice intelligence SDK. Rust core engine +
 Kotlin/Swift/wasm bindings + React web demo + Android IME. Full specification:

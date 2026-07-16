@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { modelSizeMb } from "./useXVoice.js";
+import { modelSizeMb } from "./useXFlow.js";
 
 export function Transcript({ utterances, live }) {
   const endRef = useRef(null);
@@ -396,7 +396,7 @@ export function PermissionSheet({ onContinue }) {
           Your voice stays <em style={{ color: "var(--amber)" }}>here</em>
         </h2>
         <p>
-          XVoice listens through your microphone and turns speech into text
+          XFlow listens through your microphone and turns speech into text
           using models that run entirely inside this browser tab.
         </p>
         <p className="privacy-note">

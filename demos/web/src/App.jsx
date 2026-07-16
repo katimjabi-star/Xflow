@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useXVoice } from "./useXVoice.js";
+import { useXFlow } from "./useXFlow.js";
 import {
   CommandDrawer,
   DownloadCard,
@@ -23,13 +23,13 @@ const DEFAULT_SETTINGS = {
 export default function App() {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [sheetSeen, setSheetSeen] = useState(
-    () => localStorage.getItem("xvoice-sheet-seen") === "1",
+    () => localStorage.getItem("xflow-sheet-seen") === "1",
   );
   const [pendingStart, setPendingStart] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [uiListening, setUiListening] = useState(false);
-  const voice = useXVoice(settings);
+  const voice = useXFlow(settings);
 
   const displayState = uiListening
     ? voice.engineState === "processing"
@@ -52,7 +52,7 @@ export default function App() {
   }, [sheetSeen, uiListening, voice]);
 
   const continueFromSheet = useCallback(() => {
-    localStorage.setItem("xvoice-sheet-seen", "1");
+    localStorage.setItem("xflow-sheet-seen", "1");
     setSheetSeen(true);
     if (pendingStart) {
       setPendingStart(false);

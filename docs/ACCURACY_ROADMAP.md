@@ -1,6 +1,6 @@
-# XVoice Accuracy Roadmap — Industrial-Grade Target
+# XFlow Accuracy Roadmap — Industrial-Grade Target
 
-Goal: close the gap between on-device XVoice and cloud-class dictation
+Goal: close the gap between on-device XFlow and cloud-class dictation
 (Wispr Flow, GPT realtime, Aqua Voice) for accented conversational English.
 Compiled from vendor engineering docs, benchmark papers, and July-2026
 releases (sources in PROGRESS.md research notes).

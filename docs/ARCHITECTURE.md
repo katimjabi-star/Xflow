@@ -1,4 +1,4 @@
-# XVoice Architecture
+# XFlow Architecture
 
 One Rust core engine, thin platform bindings, zero audio egress. Everything
 below the binding line runs on-device.
@@ -32,7 +32,7 @@ flowchart TB
         K[Kotlin AAR UniFFI+JNA]
         S[Swift Package UniFFI]
         W[npm pkg: wasm module\n+ onnxruntime-web sessions]
-        C[xvoice-cli JSONL events]
+        C[xflow-cli JSONL events]
     end
     capture --> RB --> RS --> PR --> VAD --> EP
     EP -->|utterance audio| ASR --> ST --> POST --> SM
@@ -64,7 +64,7 @@ Every surface receives the same events with the same semantics:
 `SpeechEnd(reason)`, `Intent(action, slots, confidence)`,
 `Error(code, message, recoverable)`, `Metrics(frames_dropped)`.
 
-The CLI (`xvoice-cli`) emits these as JSONL with wall-clock timestamps; the
+The CLI (`xflow-cli`) emits these as JSONL with wall-clock timestamps; the
 harness measures WER/TTFP/EOS-to-final at exactly the boundary every binding
 uses.
 

@@ -1,4 +1,4 @@
-class XVoiceCaptureProcessor extends AudioWorkletProcessor {
+class XFlowCaptureProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
     this.buffer = new Float32Array(1280);
@@ -26,4 +26,4 @@ class XVoiceCaptureProcessor extends AudioWorkletProcessor {
   }
 }
 
-registerProcessor("xvoice-capture", XVoiceCaptureProcessor);
+registerProcessor("xflow-capture", XFlowCaptureProcessor);

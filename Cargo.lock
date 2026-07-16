@@ -2497,7 +2497,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1ffae5123b2d3fc086436f8834ae3ab053a283cfac8fe0a0b8eaae044768a4c4"
 
 [[package]]
-name = "xvoice-core"
+name = "xflow-core"
 version = "0.1.0"
 dependencies = [
  "clap",
@@ -2515,15 +2515,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "xvoice-ffi"
+name = "xflow-ffi"
 version = "0.1.0"
 dependencies = [
  "uniffi",
- "xvoice-core",
+ "xflow-core",
 ]
 
 [[package]]
-name = "xvoice-registry"
+name = "xflow-registry"
 version = "0.1.0"
 dependencies = [
  "clap",
@@ -2532,15 +2532,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "xvoice-wasm"
+name = "xflow-wasm"
 version = "0.1.0"
 dependencies = [
  "serde",
  "serde-wasm-bindgen",
  "serde_json",
  "wasm-bindgen",
- "xvoice-core",
- "xvoice-registry",
+ "xflow-core",
+ "xflow-registry",
 ]
 
 [[package]]

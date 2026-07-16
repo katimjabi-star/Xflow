@@ -2,8 +2,8 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import * as ort from "onnxruntime-web";
-import initWasm, * as wasmExports from "../pkg/xvoice_wasm.js";
-import { XVoiceWeb } from "../src/index.js";
+import initWasm, * as wasmExports from "../pkg/xflow_wasm.js";
+import { XFlowWeb } from "../src/index.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
@@ -26,13 +26,13 @@ function readWavF32(path) {
 }
 
 const wasmBytes = readFileSync(
-  join(root, "bindings", "web", "pkg", "xvoice_wasm_bg.wasm"),
+  join(root, "bindings", "web", "pkg", "xflow_wasm_bg.wasm"),
 );
 await initWasm({ module_or_path: wasmBytes });
 
 ort.env.wasm.numThreads = 1;
 
-const engine = await XVoiceWeb.create({
+const engine = await XFlowWeb.create({
   ort,
   wasm: wasmExports,
   tier: "tiny",

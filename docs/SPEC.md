@@ -1,4 +1,4 @@
-# XVoice — Full Product & Technical Specification
+# XFlow — Full Product & Technical Specification
 
 Cross-platform, open-source, on-device voice intelligence SDK. One reusable
 dependency giving any company app (native Android, iOS, React web, first-party
@@ -70,7 +70,7 @@ speech, memory ≤ 60 MB (Tiny) / 300 MB (Base), zero audio egress.
 - States: `Idle → Initializing → Ready → Listening → Processing → Ready`, plus
   `Error(recoverable: bool)`. Illegal transitions return typed errors, never
   panic.
-- Core API (UniFFI-exposed): `XVoice.create(config)`, `startListening(mode:
+- Core API (UniFFI-exposed): `XFlow.create(config)`, `startListening(mode:
   Dictation|Command|Auto)`, `stopListening()`, `pushFrame(frame)` (binding-side
   capture), `registerManifest(json)`, `setCustomVocabulary(list)`, `destroy()`.
 - Events: `onStateChange(state)`, `onSpeechStart()`, `onAudioLevel(rms_db)` at
@@ -189,7 +189,7 @@ Every surface implements this exact state-feedback mapping:
 ## Repository Structure
 
 ```
-xvoice/
+xflow/
   core/                 Rust engine (T1–T7)
   bindings/android/     Kotlin AAR, NNAPI config
   bindings/ios/         Swift Package, CoreML config

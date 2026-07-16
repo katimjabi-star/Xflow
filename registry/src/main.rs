@@ -2,10 +2,10 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, Subcommand};
-use xvoice_registry::{Manifest, Router, export_tools};
+use xflow_registry::{Manifest, Router, export_tools};
 
 #[derive(Parser)]
-#[command(name = "xvoice-registry", version)]
+#[command(name = "xflow-registry", version)]
 struct Cli {
     #[command(subcommand)]
     command: Command,

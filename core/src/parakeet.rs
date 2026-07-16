@@ -26,12 +26,11 @@ impl Parakeet {
         let mut vocab = vec![String::new(); VOCAB_SIZE];
         let raw = std::fs::read_to_string(dir.join("vocab.txt")).map_err(|e| e.to_string())?;
         for line in raw.lines() {
-            if let Some((token, id)) = line.rsplit_once(' ') {
-                if let Ok(index) = id.parse::<usize>() {
-                    if index < VOCAB_SIZE {
-                        vocab[index] = token.to_string();
-                    }
-                }
+            if let Some((token, id)) = line.rsplit_once(' ')
+                && let Ok(index) = id.parse::<usize>()
+                && index < VOCAB_SIZE
+            {
+                vocab[index] = token.to_string();
             }
         }
         Ok(Self {
@@ -175,7 +174,6 @@ fn argmax(values: &[f32]) -> usize {
 fn argmax_logprob(logits: &[f32]) -> (usize, f32) {
     let best = argmax(logits);
     let max_val = logits[best];
-    let log_sum_exp =
-        max_val + logits.iter().map(|v| (v - max_val).exp()).sum::<f32>().ln();
+    let log_sum_exp = max_val + logits.iter().map(|v| (v - max_val).exp()).sum::<f32>().ln();
     (best, logits[best] - log_sum_exp)
 }

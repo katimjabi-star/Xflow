@@ -1,5 +1,5 @@
 [package]
-name = "xvoice-wasm"
+name = "xflow-wasm"
 version = "0.1.0"
 edition.workspace = true
 license.workspace = true
@@ -8,8 +8,8 @@ license.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-xvoice-core = { path = "../../../core", default-features = false }
-xvoice-registry = { path = "../../../registry", default-features = false }
+xflow-core = { path = "../../../core", default-features = false }
+xflow-registry = { path = "../../../registry", default-features = false }
 wasm-bindgen = "0.2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

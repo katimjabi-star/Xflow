@@ -1,4 +1,4 @@
-# XVoice — Final Build Report
+# XFlow — Final Build Report
 
 Autonomous overnight build, 2026-07-15 → 2026-07-16, on an Apple M5 Pro
 (15 cores, 48 GB). Full log in PROGRESS.md; decisions in docs/DECISIONS.md;

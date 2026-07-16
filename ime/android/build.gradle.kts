@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.xvoice.ime"
+    namespace = "com.xflow.ime"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.xvoice.ime"
+        applicationId = "com.xflow.ime"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -40,7 +40,7 @@ kotlin {
 }
 
 dependencies {
-    implementation(project(":xvoice-android"))
+    implementation(project(":xflow-android"))
     implementation("androidx.core:core-ktx:1.16.0")
     implementation("com.google.android.material:material:1.12.0")
     testImplementation("junit:junit:4.13.2")
