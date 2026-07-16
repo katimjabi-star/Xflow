@@ -1,3 +1,4 @@
+pub mod agc;
 pub mod file_source;
 pub mod preroll;
 pub mod resample;

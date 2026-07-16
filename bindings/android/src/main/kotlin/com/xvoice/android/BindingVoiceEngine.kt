@@ -2,6 +2,7 @@ package com.xvoice.android
 
 import android.os.Handler
 import android.os.Looper
+import java.util.concurrent.LinkedBlockingQueue
 import uniffi.xvoice_ffi.XVoice
 import uniffi.xvoice_ffi.XvConfig
 import uniffi.xvoice_ffi.XvErrorCode
@@ -45,26 +46,55 @@ class BindingVoiceEngine(config: XvConfig) : VoiceEngine {
     }
 
     private val native: XVoice = XVoice.create(config, nativeListener)
+    private val frameQueue = LinkedBlockingQueue<FloatArray>()
+    private var inferenceThread: Thread? = null
+
+    @Volatile
+    private var streaming = false
 
     override fun setListener(listener: VoiceEngineListener?) {
         this.listener = listener
     }
 
     override fun startListening() {
+        if (streaming) return
+        frameQueue.clear()
+        streaming = true
         runNative { it.startListening() }
+        inferenceThread = Thread({
+            while (streaming || frameQueue.isNotEmpty()) {
+                val frame = frameQueue.poll(50, java.util.concurrent.TimeUnit.MILLISECONDS)
+                    ?: continue
+                if (frame.isEmpty()) break
+                runNative { it.pushFrame(frame.toList()) }
+            }
+        }, "xvoice-inference").also { it.start() }
     }
 
     override fun stopListening() {
+        if (!streaming) return
+        streaming = false
+        frameQueue.offer(FloatArray(0))
+        inferenceThread?.join(INFERENCE_JOIN_MS)
+        inferenceThread = null
         runNative { it.stopListening() }
     }
 
     override fun pushFrame(frame: FloatArray) {
-        runNative { it.pushFrame(frame.toList()) }
+        if (streaming) frameQueue.offer(frame)
     }
 
     override fun release() {
+        streaming = false
+        frameQueue.offer(FloatArray(0))
+        inferenceThread?.join(INFERENCE_JOIN_MS)
+        inferenceThread = null
         listener = null
         native.destroy()
+    }
+
+    private companion object {
+        const val INFERENCE_JOIN_MS = 8000L
     }
 
     private fun runNative(call: (XVoice) -> Unit) {

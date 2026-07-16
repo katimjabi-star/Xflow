@@ -9,7 +9,7 @@
     <string name="stat_tier">TIER</string>
     <string name="stat_egress">EGRESS</string>
     <string name="stat_egress_value">zero</string>
-    <string name="stat_tier_value">tiny</string>
+    <string name="stat_tier_value">base</string>
     <string name="state_loading">loading</string>
     <string name="state_ready">ready</string>
     <string name="state_listening">listening</string>

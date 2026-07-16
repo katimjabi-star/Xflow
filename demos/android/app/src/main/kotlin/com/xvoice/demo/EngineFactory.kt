@@ -23,7 +23,7 @@ object EngineFactory {
                 val engine = BindingVoiceEngine(
                     XvConfig(
                         modelDir = modelDir.absolutePath,
-                        tier = "tiny",
+                        tier = "base",
                         quantized = true,
                         hangoverMs = 600u,
                         removeFillers = true,
@@ -48,9 +48,9 @@ object EngineFactory {
         val assets = context.assets
         val paths = listOf(
             "models/vad/silero_vad.onnx",
-            "models/tiny/quantized/encoder_model.onnx",
-            "models/tiny/quantized/decoder_model_merged.onnx",
-            "models/tiny/tokenizer.json"
+            "models/base/quantized/encoder_model.onnx",
+            "models/base/quantized/decoder_model_merged.onnx",
+            "models/base/tokenizer.json"
         )
         for (path in paths) {
             val target = File(context.filesDir, path)

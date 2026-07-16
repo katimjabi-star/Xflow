@@ -1,5 +1,6 @@
 use crate::asr::{Moonshine, StreamingAsr};
 use crate::audio::AudioFrame;
+use crate::audio::agc::AutoGain;
 use crate::audio::preroll::PrerollBuffer;
 use crate::audio::ring::FrameConsumer;
 use crate::events::{EngineEvent, ErrorCode, FRAME_MS, SAMPLE_RATE, State};
@@ -21,6 +22,7 @@ pub struct EngineConfig {
     pub hangover_ms: u64,
     pub post: PostConfig,
     pub threads: usize,
+    pub auto_gain: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -55,6 +57,7 @@ impl Default for EngineConfig {
             hangover_ms: 600,
             post: PostConfig::default(),
             threads: num_threads(),
+            auto_gain: true,
         }
     }
 }
@@ -70,6 +73,7 @@ pub struct ListeningSession {
     endpointer: Endpointer,
     preroll: PrerollBuffer,
     stream: StreamingAsr,
+    agc: Option<AutoGain>,
     clock_ms: u64,
     last_level_ms: u64,
     last_partial_ms: u64,
@@ -152,6 +156,7 @@ impl Engine {
             endpointer: Endpointer::new(self.config.hangover_ms),
             preroll: PrerollBuffer::new(SAMPLE_RATE),
             stream: StreamingAsr::new(),
+            agc: self.config.auto_gain.then(AutoGain::new),
             clock_ms: 0,
             last_level_ms: 0,
             last_partial_ms: 0,
@@ -164,6 +169,11 @@ impl Engine {
         session: &mut ListeningSession,
         frame: &AudioFrame,
     ) -> Result<(), (ErrorCode, String)> {
+        let mut frame = frame.clone();
+        if let Some(agc) = session.agc.as_mut() {
+            agc.process(&mut frame.samples[..]);
+        }
+        let frame = &frame;
         session.clock_ms += FRAME_MS;
         let clock_ms = session.clock_ms;
         if clock_ms.saturating_sub(session.last_level_ms) >= LEVEL_INTERVAL_MS {

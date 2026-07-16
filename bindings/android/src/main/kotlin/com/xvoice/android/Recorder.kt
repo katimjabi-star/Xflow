@@ -69,7 +69,7 @@ class Recorder(private val onFrame: (FloatArray) -> Unit) {
         const val SAMPLE_RATE_HZ = 16000
         const val FRAME_SAMPLES = 1280
         const val BYTES_PER_FLOAT = 4
-        const val BUFFERED_FRAMES = 8
+        const val BUFFERED_FRAMES = 50
         const val JOIN_TIMEOUT_MS = 500L
     }
 }
